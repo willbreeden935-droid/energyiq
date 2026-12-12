@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyIQ</title>
+<meta name="claude:search" content="EnergyIQ is an electricity buying advisor for businesses. You describe your sites and contracts, and it shows how wholesale power price swings reach your bill, compares fixed, market and renewable PPA strategies, and estimates Scope 2 emissions. It opens on a night-time globe of city lights with an editorial serif headline, then an app with a dark sidebar, cream pages, charts, sliders and plain-language advice, like an energy market terminal.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1b1e">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#0c1416);--card:light-dark(#ffffff,#121d20);--card2:light-dark(#efede5,#172427);--ink:light-dark(#14201d,#ecefe9);--sub:light-dark(#566360,#a3b0ab);--line:light-dark(#e1ddd1,#24343a);
+--side:#0d1b1e;--sideink:#d9e4df;--night:#060b10;
+--amber:#f0913a;--amberd:light-dark(#b9611a,#f6a65c);--ambers:light-dark(#fbeee0,#2e2214);
+--teal:light-dark(#1d7a6b,#5cc9b5);--tealsoft:light-dark(#e1f1ec,#13302b);
+--obs:light-dark(#1f5fa8,#8cb8f0);--obss:light-dark(#e5eef9,#16263a);--mod:light-dark(#6a3fb0,#c4a8f5);--mods:light-dark(#efe7fb,#271c3a);--asm:light-dark(#9a5a00,#f2c27a);--asms:light-dark(#fbf0dc,#33270f);--syn:light-dark(#5b6660,#b9c3be);--syns:light-dark(#eceeea,#20292a);
+--bad:light-dark(#b4401f,#ff9a73);--good:light-dark(#1d7a4f,#6fd6a2);
+--serif:Newsreader,Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.06;margin:0 0 .35em;letter-spacing:-.01em}
+h1{font-size:clamp(40px,5.6vw,72px)}h2{font-size:clamp(30px,3.4vw,44px)}h3{font-size:22px}
+h1 em,h2 em{font-style:italic;color:var(--amber)}
+p{margin:.3em 0 .8em;max-width:68ch}
+a{color:inherit}
+.mono,.big,.kpi b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button,.btn{font:600 15px Manrope,sans-serif;min-height:44px;padding:11px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.amber,button.amber{background:var(--amber);color:#1a1006}
+.btn.ghost,button.ghost{background:transparent;color:inherit;border-color:currentColor}
+button.ghost{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.btn,button{transition:transform .15s}.btn:hover,button:hover{transform:translateY(-1px)}}
+
+/* ---------- landing ---------- */
+body.landing .app{display:none}
+body:not(.landing) .land{display:none}
+.lnav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;gap:20px;padding:18px max(5vw,16px);color:#f3efe6}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 24px var(--serif)}
+.logo svg{width:30px;height:30px;flex:none}
+.lnav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.lnav .links a{text-decoration:none;opacity:.85}
+@media(max-width:760px){.lnav .links{display:none}}
+.hero{position:relative;background:radial-gradient(120% 90% at 75% 40%,#10263a 0%,#070d16 55%,var(--night) 100%);color:#f3efe6;min-height:min(92vh,860px);display:grid;align-items:center;overflow:hidden}
+#globe{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:120px max(5vw,16px) 64px;pointer-events:none}
+.hero .in>*{pointer-events:auto}
+.hero h1{max-width:13ch;color:#fbf8f1}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:46ch;color:#cfd8d4}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.hero .ctas .btn.ghost{color:#f3efe6}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#dfe7e3}
+.credit{position:absolute;right:max(5vw,16px);bottom:14px;z-index:2;font-size:12.5px;color:#8fa19a}
+@media(max-width:760px){.hero{min-height:auto}.hero .in{padding-top:96px;padding-bottom:300px}}
+.wrapL{max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.eyebrow{font-weight:700;font-size:14px;color:var(--amberd);margin-bottom:10px}
+.demo{background:var(--card2);border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:0 40px 90px -50px rgba(10,20,20,.45);margin-top:28px}
+.win{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.winbar{display:flex;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);font:500 12.5px var(--mono);color:var(--sub)}
+.winbar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.winbody{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.winbody>div{padding:clamp(18px,2.4vw,30px)}
+.winbody>div:first-child{border-right:1px solid var(--line)}.win .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:480px){.win .kpis{grid-template-columns:1fr}}
+@media(max-width:860px){.winbody{grid-template-columns:1fr}.winbody>div:first-child{border-right:0;border-bottom:1px solid var(--line)}}
+.big{font-weight:600;font-size:clamp(46px,6vw,76px);line-height:1;letter-spacing:-.04em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:18px}
+.kpi{background:var(--card);padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.kpi span{font-size:13.5px;color:var(--sub)}
+.advice{border-left:3px solid var(--amber);background:var(--ambers);border-radius:0 12px 12px 0;padding:14px 16px;margin-top:16px}
+.advice b{display:block;font-size:13px;color:var(--amberd);margin-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.step .n{font:600 13px var(--mono);color:var(--amberd);margin-bottom:12px}
+.stats{background:var(--side);color:#eef2ee;border-radius:28px;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:26px}
+.stats b{display:block;font:600 clamp(34px,4vw,50px)/1 var(--mono);color:var(--amber);letter-spacing:-.03em;margin-bottom:8px}
+.stats span{color:#b8c6c0;font-size:15px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-decoration:none;display:block}
+.feat svg{width:42px;height:42px;margin-bottom:14px}
+.feat h3{font-size:22px}
+.feat p{color:var(--sub);margin:0}
+@media(prefers-reduced-motion:no-preference){.feat{transition:transform .2s,box-shadow .2s}.feat:hover{transform:translateY(-3px);box-shadow:0 24px 50px -36px rgba(10,20,20,.5)}}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font:400 24px var(--serif);color:var(--amberd)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--sub)}
+.cta{background:radial-gradient(100% 140% at 80% 0%,#173a4a,#071018);color:#f3efe6;border-radius:28px;padding:clamp(32px,5vw,64px);text-align:center}
+.cta h2{color:#fbf8f1}.cta p{margin-inline:auto;color:#cfd8d4}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+footer .wrapL{padding-block:28px 40px}
+
+/* ---------- app ---------- */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--side) 250px,var(--bg) 250px)}
+.side{background:var(--side);color:var(--sideink);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side .logo{color:#f3efe6;padding:0 8px 18px}
+.side h4{font:700 12.5px Manrope,sans-serif;color:#7f948c;margin:18px 10px 6px}
+.side a.nv{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:10px;text-decoration:none;font-size:15px;min-height:40px}
+.side a.nv span{font:500 12px var(--mono);color:#6f857d;width:1.4em}
+.side a.nv:hover{background:rgba(255,255,255,.06)}
+.side a.nv[aria-current=page]{background:#e9efe9;color:#0d1b1e}
+.side a.nv[aria-current=page] span{color:#0d1b1e}
+.side .foot{font-size:12.5px;color:#7f948c;margin:22px 10px 0}
+#install{display:none;margin:16px 8px 0}
+.main{padding:clamp(18px,3vw,40px) clamp(16px,3.5vw,48px) 60px;max-width:1300px}
+@media(max-width:900px){.app{grid-template-columns:1fr;background:var(--bg)}.side{position:sticky;top:0;height:auto;z-index:5;padding:10px 12px;display:flex;gap:4px;overflow-x:auto;align-items:center}.side h4,.side .foot{display:none}.side .logo{padding:0 8px 0 0;font-size:20px}.side a.nv{flex:none;padding:8px 12px}.side a.nv span{display:none}#install{margin:0}}
+.ptop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.crumb{font-size:14px;color:var(--sub);margin-bottom:6px}
+.what{background:var(--tealsoft);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent);border-radius:14px;padding:14px 18px;margin:14px 0 22px;font-size:15.5px}
+.what b{color:var(--teal)}
+.badge{display:inline-flex;align-items:center;gap:5px;font:600 12.5px Manrope,sans-serif;padding:3px 10px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-obs{background:var(--obss);color:var(--obs)}.b-mod{background:var(--mods);color:var(--mod)}.b-asm{background:var(--asms);color:var(--asm)}.b-syn{background:var(--syns);color:var(--syn)}
+.panel{background:var(--card);border-radius:18px;padding:clamp(16px,2vw,24px);border:1px solid var(--line)}
+.panel h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.muted{color:var(--sub);font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input,select,textarea{font:16px Manrope,sans-serif;color:var(--ink)}
+input[type=number],input[type=text],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+input[type=number]{font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--amber);min-height:32px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.out{font-family:var(--mono);color:var(--amberd)}
+svg.ch{width:100%;height:280px;display:block}
+svg.ch.sm{height:210px}
+.bars .b{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 7em;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bars .t{height:12px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bars .f{height:100%;background:var(--teal);border-radius:99px}
+.bars .f.hi{background:var(--amber)}
+.bars .v{text-align:right;font-family:var(--mono);font-size:14px}
+@media(max-width:600px){.bars .b{grid-template-columns:minmax(0,1fr) 6.5em}.bars .t{grid-column:1/-1;order:3}}
+.app .kpis{margin:0 0 18px}
+.ev{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ev .k{font-weight:700}
+.ev .d{font-family:var(--mono);font-size:13.5px;color:var(--sub)}
+ol.ex{padding-left:1.3em;margin:0}ol.ex li{margin:8px 0}ol.ex li::marker{font-family:var(--mono);color:var(--amberd)}
+.note{background:var(--asms);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:10px 0}
+section.v[hidden]{display:none}
+.fac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;gap:4px 10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.fac label{margin-top:2px}
+.fac button{padding:0;justify-content:center}
+#aiOut{white-space:pre-wrap;background:var(--tealsoft)}
+.dot{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body class="landing">
+
+<div class="land">
+ <nav class="lnav" aria-label="Site">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0913a" stroke-width="2"/><path d="M18 5 9.5 18h6l-2 9 9-14h-6z" fill="#f0913a"/></svg>EnergyIQ</a>
+  <div class="links"><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#faq">Questions</a></div>
+  <a class="btn amber" href="#company" style="margin-left:auto">Open the app</a>
+ </nav>
+ <header class="hero">
+  <canvas id="globe" aria-label="Rotating globe of Earth's city lights at night, showing where electricity is used"></canvas>
+  <div class="in">
+   <h1>Power prices, <em>explained</em> for your business.</h1>
+   <p class="lead">EnergyIQ shows how swings in the electricity market reach your bill, then recommends what to buy, when, and why, in plain words.</p>
+   <div class="ctas"><a class="btn amber" href="#company">Try it with a sample company</a><a class="btn ghost" href="#how">See how it works</a></div>
+   <div class="chips"><span class="chip">Real market data</span><span class="chip">Tested on unseen years</span><span class="chip">Carbon accounting built in</span><span class="chip">AI that shows its working</span></div>
+  </div>
+  <div class="credit">Earth at night: NASA Visible Earth (public domain)</div>
+ </header>
+
+ <section class="wrapL" id="how">
+  <div class="eyebrow">Your company, at a glance</div>
+  <h2>One number for your bill. <em>One clear</em> next step.</h2>
+  <p>Here's the sample company. Change it to your own in a minute.</p>
+  <div class="demo"><div class="win">
+   <div class="winbar"><i></i><i></i><i></i>&nbsp;energyiq · <span id="hName">your company</span></div>
+   <div class="winbody">
+    <div>
+     <div class="muted">Estimated yearly energy cost <span class="badge b-mod">Modelled</span></div>
+     <div class="big" id="hCost">…</div>
+     <p id="hCostSub" class="muted"></p>
+     <div class="kpis">
+      <div class="kpi"><b id="hExp">…</b><span>bought at market prices</span></div>
+      <div class="kpi"><b id="hRisk">…</b><span>a 1-in-20 bad year</span></div>
+      <div class="kpi"><b id="hCo2">…</b><span>Scope 2 CO2e per year</span></div>
+     </div>
+     <div class="advice"><b>Today's advice</b><span id="hAdvice"></span></div>
+     <div class="row" style="margin-top:16px"><a class="btn" href="#advisor">See the reasoning</a><a class="btn ghost" href="#company" style="border-color:var(--line)">Use my company</a></div>
+    </div>
+    <div>
+     <div class="row" style="justify-content:space-between"><h3 style="margin:0">Wholesale price, Victoria (Australia)</h3><span class="badge b-obs">Observed</span></div>
+     <svg class="ch" id="hChart" role="img" aria-label="Daily wholesale electricity price chart"></svg>
+     <p class="muted"><span class="dot" style="background:var(--teal)"></span>Daily price, AUD/MWh <span class="dot" style="background:var(--amber);margin-left:10px"></span>30-day average. Each spike is a day hedging pays for itself.</p>
+    </div>
+   </div>
+  </div></div>
+  <div class="steps">
+   <div class="step"><div class="n">Step 1</div><h3>Describe your company</h3><p>Your sites, how much electricity they use, and what contract you have now. Blank fields are flagged, never guessed silently.</p></div>
+   <div class="step"><div class="n">Step 2</div><h3>Read the advice</h3><p>Every mix of fixed price, market price and renewable deals is tested against 600 possible years built from real prices.</p></div>
+   <div class="step"><div class="n">Step 3</div><h3>Ask "what if?"</h3><p>Slide in a heatwave, a gas shock or a new contract and watch your bill respond. Ask the AI advisor to explain it to your CFO.</p></div>
+  </div>
+ </section>
+
+ <section class="wrapL" style="padding-top:0">
+  <div class="stats">
+   <div><b id="sErr">30%</b><span>lower next-day price error than "same as yesterday"</span></div>
+   <div><b>600</b><span>simulated years behind every recommendation</span></div>
+   <div><b id="sEv">103</b><span>market events detected and explained, 2015–2020</span></div>
+   <div><b>20</b><span>countries with grid carbon data</span></div>
+  </div>
+ </section>
+
+ <section class="wrapL" id="tools" style="padding-top:0">
+  <div class="eyebrow">Inside EnergyIQ</div>
+  <h2>Everything a procurement team <em>would</em> check.</h2>
+  <div class="feats" id="featList"></div>
+ </section>
+
+ <section class="wrapL" id="faq" style="padding-top:0"><div class="faq">
+  <h2>Honest answers</h2>
+  <details><summary>Is this live market data?</summary><p>Not yet. Prices are real AEMO data for Victoria, Australia, from 2015 to October 2020. Live US and European feeds are next on the roadmap. Every number carries a badge: Observed, Modelled, Assumption or Synthetic.</p></details>
+  <details><summary>Does my company data leave my computer?</summary><p>No. What you type stays in your browser. The AI advisor is off until you tick a box, and then it receives only summary numbers, never site names or contracts.</p></details>
+  <details><summary>Will it always save me money?</summary><p>No, and we show where it didn't. In our 2016–2020 test the smart hedge mainly cut bad-quarter risk; a simple 50/50 split cost about the same.</p></details>
+  <details><summary>Is this financial advice?</summary><p>It's decision support. It never trades or signs contracts, and fixed prices and PPA strikes are estimates unless you enter real quotes.</p></details>
+ </div></section>
+
+ <section class="wrapL" style="padding-top:0">
+  <div class="cta"><h2>See your own numbers.</h2><p>Add your sites and contract. It takes about two minutes.</p><a class="btn amber" href="#company">Open the app</a></div>
+ </section>
+ <footer><div class="wrapL">EnergyIQ prototype · Duke Nicholas School MEM project · Decision support, not financial advice · Data: AEMO and Bureau of Meteorology (via public compiled dataset), Our World in Data / Ember · Globe imagery: NASA Visible Earth.</div></footer>
+</div>
+
+<div class="app">
+ <aside class="side">
+  <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="none" stroke="#f0913a" stroke-width="2"/><path d="M18 5 9.5 18h6l-2 9 9-14h-6z" fill="#f0913a"/></svg>EnergyIQ</a>
+  <a class="nv" href="#home"><span>←</span>Home</a>
+  <h4>Your company</h4>
+  <a class="nv" href="#company"><span>1</span>My company</a>
+  <a class="nv" href="#advisor"><span>2</span>Advisor</a>
+  <a class="nv" href="#risk"><span>3</span>Risk</a>
+  <a class="nv" href="#carbon"><span>4</span>Carbon</a>
+  <h4>Explore the market</h4>
+  <a class="nv" href="#market"><span>5</span>Market terminal</a>
+  <a class="nv" href="#forecast"><span>6</span>Forecast</a>
+  <a class="nv" href="#alerts"><span>7</span>Alerts</a>
+  <h4>Ask what if</h4>
+  <a class="nv" href="#whatif"><span>8</span>What if?</a>
+  <a class="nv" href="#ppa"><span>9</span>Renewable deals</a>
+  <a class="nv" href="#history"><span>10</span>History lab</a>
+  <h4>Trust</h4>
+  <a class="nv" href="#method"><span>11</span>How it works</a>
+  <button id="install" class="amber" type="button">Install desktop app</button>
+  <div class="foot">Data to Oct 2020 · Victoria priced · 20 countries carbon</div>
+ </aside>
+ <main class="main">
+
+<section class="v" id="v-company" hidden>
+ <div class="crumb">Your company · 1</div>
+ <h2>My company</h2>
+ <div class="what"><b>What am I looking at?</b> A "digital twin" of how your company buys power. Change anything and every page recalculates. Leave a field blank if you don't know it; EnergyIQ flags the assumption it uses instead.</div>
+ <div class="cols">
+  <div class="panel">
+   <label for="cName">Company name</label><input id="cName" type="text">
+   <h3 style="margin-top:20px">Sites</h3>
+   <div id="facs"></div>
+   <button type="button" class="ghost" id="addFac" style="margin-top:12px">Add a site</button>
+   <p class="muted">Prices are modelled for sites in Victoria, Australia (the market with verified price history loaded). Sites elsewhere get carbon estimates now and prices once that market's feed is connected.</p>
+  </div>
+  <div class="panel">
+   <h3>Current contract <span class="badge b-syn">Sample values</span></h3>
+   <label for="cFix">Share bought at a fixed price: <span class="out" id="cFixO"></span></label><input id="cFix" type="range" min="0" max="100" step="5">
+   <label for="cFixP">Fixed price (AUD per MWh, blank = estimate)</label><input id="cFixP" type="number" min="0" step="1" placeholder="estimate">
+   <label for="cAdd">Supplier fees on market-priced power (AUD per MWh)</label><input id="cAdd" type="number" min="0" step="1">
+   <label for="cPpa">Solar PPA already signed, share of your use: <span class="out" id="cPpaO"></span></label><input id="cPpa" type="range" min="0" max="60" step="5">
+   <label for="cStrike">PPA strike price (AUD per MWh)</label><input id="cStrike" type="number" min="0" step="1">
+   <h3 style="margin-top:22px">Your goals</h3>
+   <label for="cRiskT">How much do you dislike surprises on your bill? <span class="out" id="cRiskO"></span></label><input id="cRiskT" type="range" min="0" max="2" step="0.25">
+   <label for="cRen">Renewable electricity target: <span class="out" id="cRenO"></span></label><input id="cRen" type="range" min="0" max="100" step="5">
+   <label for="cBud">Annual energy budget (AUD, optional)</label><input id="cBud" type="number" min="0" step="10000">
+   <label for="cRec">Certificate (LGC) price (AUD per MWh) <span class="badge b-asm">Assumption</span></label><input id="cRec" type="number" min="0" step="1">
+   <div class="row" style="margin-top:16px"><button type="button" class="ghost" id="undo">Undo</button><button type="button" class="ghost" id="reset">Reset to sample</button></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Power exposed to market prices, by site <span class="badge b-mod">Modelled</span></h3>
+  <div class="bars" id="facBars"></div>
+  <div id="flags"></div>
+ </div>
+</section>
+
+<section class="v" id="v-advisor" hidden>
+ <div class="crumb">Your company · 2</div>
+ <h2 id="aHead">Advisor</h2>
+ <div class="what"><b>What am I looking at?</b> EnergyIQ tested dozens of buying mixes against 600 possible years. The best one balances expected cost against how much you dislike bad surprises. The ten points explain why, using only computed numbers.</div>
+ <div class="cols">
+  <div class="panel"><h3>Strategies compared <span class="badge b-mod">Modelled</span></h3><p class="muted">Expected yearly cost plus a penalty for bad years. Shorter is better.</p><div class="bars" id="aBars"></div></div>
+  <div class="panel"><h3>Why this recommendation</h3><ol class="ex" id="aWhy"></ol></div>
+ </div>
+ <div class="panel" style="margin-top:18px">
+  <h3>Ask the AI advisor</h3>
+  <p>Claude can explain the recommendation in plain words or answer follow-ups. It only sees the summary numbers, never your contracts or site names.</p>
+  <label class="row" style="font-weight:500"><input type="checkbox" id="aiOk" style="width:22px;height:22px"> I allow sending these summary numbers to Claude</label>
+  <label for="aiQ">Your question</label><textarea id="aiQ" rows="2">Explain this recommendation to my CFO in five sentences.</textarea>
+  <div class="row" style="margin-top:12px"><button type="button" id="aiGo" class="amber">Ask</button><span class="muted" id="aiSt"></span></div>
+  <div id="aiOut" class="note" hidden></div>
+ </div>
+</section>
+
+<section class="v" id="v-risk" hidden>
+ <div class="crumb">Your company · 3</div>
+ <h2>How bad could a year get?</h2>
+ <div class="what"><b>What am I looking at?</b> 600 possible years built from real price history, spikes included, run through your current contracts. The orange bars are the worst 5%.</div>
+ <div class="cols">
+  <div class="panel"><h3>Range of yearly costs <span class="badge b-mod">Modelled</span></h3><svg class="ch sm" id="rHist" role="img" aria-label="Distribution of yearly cost"></svg></div>
+  <div class="panel"><div class="kpis" id="rK"></div><div id="rTxt"></div></div>
+ </div>
+</section>
+
+<section class="v" id="v-carbon" hidden>
+ <div class="crumb">Your company · 4</div>
+ <h2>Your electricity emissions</h2>
+ <div class="what"><b>What am I looking at?</b> Scope 2 emissions two ways, as the GHG Protocol requires. <b>Location-based</b> uses the average carbon of each grid. <b>Market-based</b> subtracts renewable certificates you retire.</div>
+ <div class="cols">
+  <div class="panel"><div class="kpis" id="eK"></div><div class="bars" id="eBars"></div></div>
+  <div class="panel"><h3>Reading these numbers honestly</h3>
+   <p>Buying certificates changes your reported number. It does not by itself prove less CO2 entered the air. A new solar farm built because of your PPA is stronger evidence of real impact than certificates from an old plant.</p>
+   <p class="muted">Each certificate is counted once. Residual-mix factors are not loaded yet, so grid averages stand in for them. Grid data: Our World in Data / Ember <span class="badge b-obs">Observed</span></p></div>
+ </div>
+</section>
+
+<section class="v" id="v-market" hidden>
+ <div class="crumb">Explore the market · 5</div>
+ <div class="ptop"><h2>Market terminal</h2><span class="badge b-obs">Observed</span></div>
+ <div class="what"><b>What am I looking at?</b> Real daily data for the Victoria (Australia) power market, 2015 to October 2020: price, demand, heat and sunshine. Below, how dirty each country's grid is.</div>
+ <div class="row" style="margin-bottom:14px"><label for="mRange" style="margin:0">Period</label><select id="mRange" style="width:auto"><option value="365">Last year of data</option><option value="730">Last 2 years</option><option value="9999" selected>All (2015–2020)</option><option value="90">Last 90 days</option></select><label for="mVar" style="margin:0">Show</label><select id="mVar" style="width:auto"><option value="p">Price</option><option value="dem">Demand</option><option value="tx">Max temperature</option><option value="sol">Solar exposure</option></select></div>
+ <div class="kpis" id="mK"></div>
+ <div class="panel"><svg class="ch" id="mChart" role="img" aria-label="Market chart"></svg><p class="muted" id="mNote"></p></div>
+ <div class="panel" style="margin-top:18px"><h3>Grid carbon intensity around the world</h3><p class="muted">Grams of CO2 per kWh generated, latest year. Orange marks grids dirtier than the median of these 20.</p><div class="bars" id="gBars"></div></div>
+</section>
+
+<section class="v" id="v-forecast" hidden>
+ <div class="crumb">Explore the market · 6</div>
+ <div class="ptop"><h2>Tomorrow's price, tested on years it never saw</h2><span class="badge b-mod">Modelled</span></div>
+ <div class="what"><b>What am I looking at?</b> The model learned from 2015–2018, then predicted every day of 2019–2020 using only what was known the day before. The shaded band is where the price should land 8 times out of 10.</div>
+ <div class="panel"><div class="row"><label for="fWin" style="margin:0">Window</label><select id="fWin" style="width:auto"><option value="90">Last 90 days</option><option value="365">Last year</option><option value="all">Whole test period</option></select></div><svg class="ch" id="fChart" role="img" aria-label="Forecast vs actual"></svg><p class="muted"><span class="dot" style="background:var(--ink)"></span>Actual <span class="dot" style="background:var(--amber);margin-left:10px"></span>Forecast (dashed) · shaded: 80% range</p></div>
+ <div class="cols" style="margin-top:18px">
+  <div class="panel"><h3>Average error, AUD per MWh</h3><div class="bars" id="fBars"></div><p class="muted" id="fNote"></p></div>
+  <div class="panel"><h3>What drives the forecast</h3><p class="muted">How much accuracy drops when each input is scrambled.</p><div class="bars" id="fImp"></div></div>
+ </div>
+</section>
+
+<section class="v" id="v-alerts" hidden>
+ <div class="crumb">Explore the market · 7</div>
+ <h2>Alerts, and what they meant for you</h2>
+ <div class="what"><b>What am I looking at?</b> The monitor scans for price spikes, negative prices, heatwaves and demand records, drops repeats, and works out your exposure. Shown as a replay of 2015–2020; live feeds are not connected yet.</div>
+ <div class="row"><label for="alK" style="margin:0">Type</label><select id="alK" style="width:auto"><option value="">All</option><option value="price_spike">Price spikes</option><option value="negative_prices">Negative prices</option><option value="heat">Heat</option><option value="demand_record">Demand records</option></select></div>
+ <div id="alList" class="panel" style="margin-top:14px"></div>
+</section>
+
+<section class="v" id="v-whatif" hidden>
+ <div class="crumb">Ask what if · 8</div>
+ <h2>What if…?</h2>
+ <div class="what"><b>What am I looking at?</b> Your contracts, replayed against the latest year of real prices, with your changes applied on top.</div>
+ <div class="cols">
+  <div class="panel">
+   <label for="wGas">Gas or fuel price shock: <span class="out" id="wGasO"></span></label><input id="wGas" type="range" min="-30" max="100" step="5" value="0">
+   <label for="wHeat">Extra heatwave days: <span class="out" id="wHeatO"></span></label><input id="wHeat" type="range" min="0" max="20" step="1" value="0">
+   <label for="wRen">More wind and solar on the grid: <span class="out" id="wRenO"></span></label><input id="wRen" type="range" min="0" max="50" step="5" value="0">
+   <label for="wDem">Your own electricity use changes: <span class="out" id="wDemO"></span></label><input id="wDem" type="range" min="-30" max="50" step="5" value="0">
+   <label for="wFix">Test a different fixed share: <span class="out" id="wFixO"></span></label><input id="wFix" type="range" min="0" max="100" step="5">
+   <button type="button" class="ghost" id="wReset" style="margin-top:14px">Reset sliders</button>
+  </div>
+  <div class="panel"><h3>Change in your yearly cost <span class="badge b-asm">Scenario rules</span></h3><div class="big" id="wDelta" style="font-size:clamp(40px,5vw,64px)">…</div><p id="wTxt"></p><div class="bars" id="wBars"></div><p class="muted">Fuel shocks move prices by 0.6× the shock; heatwave days take the average of the top 5% price days; each 1% more renewables lowers prices 0.4%. Scenario rules, not forecasts.</p></div>
+ </div>
+</section>
+
+<section class="v" id="v-ppa" hidden>
+ <div class="crumb">Ask what if · 9</div>
+ <h2>Would a solar PPA have paid off?</h2>
+ <div class="what"><b>What am I looking at?</b> In a virtual PPA you agree a fixed "strike" price with a solar farm. When the market is above it, the farm pays you the difference; when below, you pay. This replays the deal on real prices and real sunshine.</div>
+ <div class="cols">
+  <div class="panel">
+   <label for="pStrike">Strike price (AUD per MWh): <span class="out" id="pStrikeO"></span> <span class="badge b-asm">Hypothetical</span></label><input id="pStrike" type="range" min="30" max="120" step="1">
+   <label for="pShare">Size, as share of your use: <span class="out" id="pShareO"></span></label><input id="pShare" type="range" min="5" max="100" step="5">
+   <label class="row" style="font-weight:500"><input type="checkbox" id="pNeg" checked style="width:22px;height:22px"> No payments when prices are negative (common contract term)</label>
+   <div class="kpis" id="pK" style="margin-top:16px"></div>
+  </div>
+  <div class="panel"><h3>Net payment to you, by year <span class="badge b-mod">Modelled</span></h3><div class="bars" id="pBars"></div><p class="muted">Strikes are inputs, not live offers. Daily data understates solar's midday price discount.</p></div>
+ </div>
+</section>
+
+<section class="v" id="v-history" hidden>
+ <div class="crumb">Ask what if · 10</div>
+ <h2>What would each strategy have cost, 2016–2020?</h2>
+ <div class="what"><b>What am I looking at?</b> A sample 15,000 MWh/yr Melbourne plant <span class="badge b-syn">Synthetic</span> re-decided its contract every quarter, using only information available on that day. Simulated, not real savings.</div>
+ <div class="cols">
+  <div class="panel"><h3>Total cost over the period</h3><div class="bars" id="hBars"></div></div>
+  <div class="panel"><h3>Worst quarter</h3><div class="bars" id="hBars2"></div></div>
+ </div>
+ <div class="panel" style="margin-top:18px"><h3>What we learned</h3><ul id="hLearn"></ul></div>
+</section>
+
+<section class="v" id="v-method" hidden>
+ <div class="crumb">Trust · 11</div>
+ <h2>How EnergyIQ works</h2>
+ <div class="what"><b>How to read the badges:</b> <span class="badge b-obs">Observed</span> real published data · <span class="badge b-mod">Modelled</span> computed by EnergyIQ · <span class="badge b-asm">Assumption</span> an input you can change · <span class="badge b-syn">Synthetic</span> sample data, not a real company.</div>
+ <div class="cols3">
+  <div class="panel"><h3>Data</h3><p>AEMO Victoria (VIC1) daily price and demand with Bureau of Meteorology weather, Jan 2015 to Oct 2020, via a public compiled dataset. Grid carbon intensity from Our World in Data (Ember). No live feeds or prices are made up.</p></div>
+  <div class="panel"><h3>Forecasting</h3><p>Gradient-boosted trees on yesterday's prices, demand, calendar and weather, compared with five simpler methods. 80% ranges use conformalised quantile regression. Walk-forward testing, no look-ahead.</p></div>
+  <div class="panel"><h3>Optimisation</h3><p>For each mix of fixed share, PPA share and certificates, 600 block-bootstrapped price years give expected cost and CVaR95 (average of the worst 5%). Score: expected cost plus your risk weight times the tail gap.</p></div>
+  <div class="panel"><h3>Carbon</h3><p>GHG Protocol Scope 2, location- and market-based. Certificates counted once; no avoided-emissions claims from certificates.</p></div>
+  <div class="panel"><h3>Limits</h3><p>One priced market; daily, not hourly; no demand charges or network tariffs; fixed prices are estimates (trailing average plus 7%) unless you enter yours. Decision support only.</p></div>
+  <div class="panel"><h3>Coming next</h3><p>US markets (ERCOT, PJM, CAISO) via EIA and Grid Status, ENTSO-E for Europe, hourly profiles, battery dispatch, contract upload with AI extraction and human review.</p></div>
+ </div>
+</section>
+
+ </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=0)=>Number(x).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+const aud=x=>(Math.abs(x)>=1e6?'A$'+fmt(x/1e6,2)+'m':'A$'+fmt(x/1e3,0)+'k');
+const pct=x=>fmt(x*100,0)+'%';
+let D=null;
+const TYPES={office:{w:.35,c:.025,l:'Office'},factory:{w:.6,c:.012,l:'Factory'},data:{w:1,c:.006,l:'Data centre'},store:{w:.9,c:.02,l:'Retail store'}};
+const SAMPLE={name:'Example Co.',facs:[{n:'Melbourne plant',t:'factory',m:12000,loc:'VIC'},{n:'Melbourne HQ',t:'office',m:1500,loc:'VIC'},{n:'Sydney warehouse',t:'store',m:1500,loc:'Australia'}],fix:40,fixP:'',add:12,ppa:0,strike:55,risk:1,ren:20,bud:'',rec:35};
+let S, hist=[];
+try{S=JSON.parse(localStorage.getItem('eiq-co'))}catch(e){}
+if(!S||!S.facs)S=structuredClone(SAMPLE);
+const save=()=>{try{localStorage.setItem('eiq-co',JSON.stringify(S))}catch(e){}};
+
+// ---------- engine ----------
+let N,last,P,TX,SOL,NEG,DT,DOW;
+function prep(){N=D.p.length;P=D.p;TX=D.tx;SOL=D.sol;NEG=D.neg;DT=D.dates;DOW=DT.map(d=>new Date(d+'T00:00').getDay());last=[];for(let i=N-365;i<N;i++)last.push(i)}
+function loadShape(f){const t=TYPES[f.t]||TYPES.factory;const a=last.map(i=>((DOW[i]==0||DOW[i]==6)?t.w:1)*(1+t.c*Math.max(0,TX[i]-25)));const m=a.reduce((x,y)=>x+y,0)/a.length;return a.map(v=>v/m*f.m/365)}
+function priced(){return S.facs.filter(f=>f.loc==='VIC')}
+function totalLoad(){const L=new Array(365).fill(0);priced().forEach(f=>loadShape(f).forEach((v,j)=>L[j]+=v));return L}
+function trailFixed(){const L=totalLoad();let a=0,b=0;last.forEach((i,j)=>{a+=L[j]*P[i];b+=L[j]});return (b?a/b:0)*1.07+(+S.add||0)}
+function fixedPrice(){return S.fixP!==''&&S.fixP!=null?+S.fixP:trailFixed()}
+function solarShape(idx,L){const s=idx.map(i=>SOL[i]);const ms=SOL.reduce((a,b)=>a+b,0)/N;const ml=L.reduce((a,b)=>a+b,0)/L.length;return s.map(v=>v/ms*ml)}
+// cost of one year given price index list (aligned to last-year load shape)
+function yearCost(idx,L,o,mod){const F=o.F,ad=o.add;let c=0;const G=solarShape(idx,L);for(let j=0;j<idx.length;j++){let p=P[idx[j]];if(mod)p=mod(p,idx[j],j);const l=L[j]*(o.dem||1);c+=l*(1-o.h)*(p+ad)+l*o.h*F;if(o.p){let g=G[j]*o.p;if(o.neg)g*=1-NEG[idx[j]];c-=g*(p-o.k)}}const ppaMWh=o.p?G.reduce((a,b)=>a+b,0)*o.p:0;const tot=L.reduce((a,b)=>a+b,0)*(o.dem||1);const recs=Math.max(0,(o.r||0)*tot);c+=recs*(o.rp||0);return c}
+let SC=null;
+function scenarios(n=600){if(SC)return SC;let seed=12345;const rnd=()=>(seed=(seed*1664525+1013904223)%4294967296)/4294967296;SC=[];for(let k=0;k<n;k++){const idx=[];for(let b=0;b<4;b++){const s=Math.floor(rnd()*(N-92));for(let j=0;j<92&&idx.length<365;j++)idx.push(s+j)}while(idx.length<365)idx.push(idx[idx.length-1]);SC.push(idx)}return SC}
+function stats(arr){const s=[...arr].sort((a,b)=>a-b);const m=s.reduce((a,b)=>a+b,0)/s.length;const k=Math.max(1,Math.round(s.length*.05));const cv=s.slice(-k).reduce((a,b)=>a+b,0)/k;return{mean:m,cvar:cv,p95:s[Math.floor(.95*(s.length-1))],p5:s[Math.floor(.05*(s.length-1))],all:s}}
+function sums(L,o){const ad=o.add,k=o.k;const Lt=L.reduce((a,b)=>a+b,0);const I=[],V=[];for(const idx of scenarios()){const G=solarShape(idx,L);let a=0,v=0;for(let j=0;j<idx.length;j++){const p=P[idx[j]];a+=L[j]*(p+ad);v+=G[j]*(1-NEG[idx[j]])*(p-k)}I.push(a);V.push(v)}return{I,V,Lt}}
+function evalWith(Z,o){return stats(Z.I.map((a,i)=>(1-o.h)*a+o.h*Z.Lt*o.F-o.p*Z.V[i]+(o.r||0)*Z.Lt*(o.rp||0)))}
+function current(){return{h:S.fix/100,p:S.ppa/100,k:+S.strike,neg:true,F:fixedPrice(),add:+S.add||0,r:0,rp:+S.rec||0}}
+function optimise(){const L=totalLoad();const base=current();const Z=sums(L,base);const res=[];const lam=+S.risk;const tgt=S.ren/100;
+ for(const p of [0,.1,.2,.3,.4,.5])for(let h=0;h<=1.0001;h+=.1){if(h+p>1.2)continue;const r=Math.max(0,tgt-p);const o={...base,h:+h.toFixed(1),p,r};const st=evalWith(Z,o);res.push({o,st,score:st.mean+lam*(st.cvar-st.mean)})}
+ res.sort((a,b)=>a.score-b.score);const cur={...base,r:0};const cs=evalWith(Z,cur);return{best:res[0],all:res,cur:{o:cur,st:cs,score:cs.mean+lam*(cs.cvar-cs.mean)},L}}
+function label(o){const parts=[];parts.push(pct(o.h)+' fixed');if(o.p)parts.push(pct(o.p)+' solar PPA');if(o.r>0)parts.push(pct(o.r)+' certificates');return parts.join(' + ')}
+function gridCI(c){const g=D.grid.find(x=>x.c===c);return g?g.ci:null}
+function emissions(o){const ci=gridCI('Australia');let loc=0,tot=0,rows=[];S.facs.forEach(f=>{const c=f.loc==='VIC'?'Australia':f.loc;const g=gridCI(c);const e=g==null?0:f.m*g/1000;loc+=e;tot+=f.m;rows.push({n:f.n,e,c,g})});const vicMWh=priced().reduce((a,f)=>a+f.m,0);const cert=Math.min(tot,vicMWh*(o.p+o.r));const mkt=Math.max(0,loc-cert*(ci||0)/1000);return{loc,mkt,cert,tot,rows}}
+
+// ---------- charts ----------
+const ROS=[];
+function line(svg,series,opt={}){const draw=()=>{const W=svg.clientWidth||600,H=svg.clientHeight||260,pl=52,pr=12,pt=12,pb=26;const n=series[0].y.length;let lo=Infinity,hi=-Infinity;series.forEach(s=>s.y.forEach(v=>{if(v!=null&&isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}));if(opt.band)opt.band.lo.forEach((v,i)=>{lo=Math.min(lo,v);hi=Math.max(hi,opt.band.hi[i])});if(opt.cap)hi=Math.min(hi,opt.cap);lo=Math.min(lo,0);const X=i=>pl+(W-pl-pr)*i/(n-1||1),Y=v=>pt+(H-pt-pb)*(1-(Math.min(v,hi)-lo)/(hi-lo||1));let g='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--sub)">${fmt(v)}</text>`}
+ if(opt.band){let d='';opt.band.hi.forEach((v,i)=>d+=(i?'L':'M')+X(i)+','+Y(v));for(let i=n-1;i>=0;i--)d+='L'+X(i)+','+Y(opt.band.lo[i]);g+=`<path d="${d}Z" fill="var(--teal)" opacity=".18"/>`}
+ series.forEach(s=>{let d='';s.y.forEach((v,i)=>{if(v!=null)d+=(d?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)});g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||1.5}" ${s.dash?'stroke-dasharray="5 4"':''}/>`;if(s.lab){const v=s.y[n-1];g+=`<text x="${W-pr}" y="${Y(v)-8}" text-anchor="end" font-size="13" font-weight="600" fill="${s.c}">${esc(s.lab)}</text>`}});
+ const xl=opt.x||[];[0,Math.floor(n/2),n-1].forEach((i,k)=>{if(xl[i])g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${['start','middle','end'][k]}" font-size="12" fill="var(--sub)">${esc(xl[i])}</text>`});
+ if(opt.cap&&opt.capNote)g+=`<text x="${pl+6}" y="${pt+12}" font-size="12" fill="var(--sub)">${esc(opt.capNote)}</text>`;svg.innerHTML=g};
+ if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw&&svg._draw());svg._ro.observe(svg);ROS.push(svg._ro)}svg._draw=draw;draw()}
+function bars(el,rows,opt={}){const mx=Math.max(...rows.map(r=>Math.abs(r.v)))||1;el.innerHTML=rows.map(r=>`<div class="b"><span>${esc(r.l)}</span><div class="t"><div class="f ${r.hi?'hi':''}" style="width:${(Math.abs(r.v)/mx*100).toFixed(1)}%"></div></div><span class="v">${esc(r.t??fmt(r.v))}</span></div>`).join('')}
+const ma=(a,k)=>a.map((_,i)=>i<k-1?null:a.slice(i-k+1,i+1).reduce((x,y)=>x+y,0)/k);
+const ink=()=>getComputedStyle(document.body).color;
+
+// ---------- views ----------
+let OPT=null;
+function recompute(){SC=SC;OPT=optimise();renderHome()}
+function renderHome(){const o=OPT;const L=o.L;const vic=priced().length;$('hName').textContent=S.name||'your company';
+ if(!vic){$('hCost').textContent='—';$('hCostSub').textContent='add a site in Victoria to price it';}
+ else{$('hCost').textContent=aud(o.cur.st.mean);$('hCostSub').textContent=`estimated yearly energy cost for ${fmt(L.reduce((a,b)=>a+b,0))} MWh in Victoria, at today's contract mix (${label(o.cur.o)})`}
+ $('hExp').textContent=pct(Math.max(0,1-o.cur.o.h-o.cur.o.p));$('hRisk').textContent=vic?aud(o.cur.st.p95):'—';const em=emissions(o.cur.o);$('hCo2').textContent=fmt(em.mkt)+' t';
+ const b=o.best,c=o.cur;const save=c.st.mean-b.st.mean,tail=c.st.cvar-b.st.cvar;
+ $('hAdvice').textContent=!vic?'Add at least one site in Victoria to get a price recommendation.':(Math.abs(b.score-c.score)<c.score*0.004?`Your current mix (${label(c.o)}) is already close to the best balance of cost and risk for your goals. Keep it, and review if the alerts below change.`:`Consider moving to ${label(b.o)}. Expected yearly cost ${save>=0?'falls':'rises'} by ${aud(Math.abs(save))} and your bad-year cost ${tail>=0?'falls':'rises'} by ${aud(Math.abs(tail))}, while meeting your ${S.ren}% renewable target.`);
+ const k=Math.min(N,1000),s=N-k;line($('hChart'),[{y:P.slice(s),c:'var(--teal)',w:1},{y:ma(P,30).slice(s),c:'var(--amber)',w:2.5,lab:'30-day avg'}],{x:DT.slice(s),cap:400,capNote:'Axis capped at 400; peaks reach '+fmt(Math.max(...P.slice(s)))})}
+
+function renderCompany(){$('cName').value=S.name;$('cFix').value=S.fix;$('cFixO').textContent=S.fix+'%';$('cFixP').value=S.fixP;$('cFixP').placeholder='estimate: '+fmt(trailFixed());$('cAdd').value=S.add;$('cPpa').value=S.ppa;$('cPpaO').textContent=S.ppa+'%';$('cStrike').value=S.strike;$('cRiskT').value=S.risk;$('cRiskO').textContent=S.risk<.3?'Barely':S.risk<.8?'A little':S.risk<1.3?'Moderately':S.risk<1.8?'A lot':'Very much';$('cRen').value=S.ren;$('cRenO').textContent=S.ren+'%';$('cBud').value=S.bud;$('cRec').value=S.rec;
+ const locs=['VIC'].concat(D.grid.map(g=>g.c));
+ $('facs').innerHTML=S.facs.map((f,i)=>`<div class="fac"><div><label for="fn${i}">Site</label><input id="fn${i}" data-i="${i}" data-k="n" type="text" value="${esc(f.n)}"></div><div><label for="fm${i}">MWh per year</label><input id="fm${i}" data-i="${i}" data-k="m" type="number" min="0" value="${esc(f.m)}"></div><button type="button" class="ghost" data-del="${i}" aria-label="Remove site" style="padding:0">✕</button><div><label for="ft${i}">Type</label><select id="ft${i}" data-i="${i}" data-k="t">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${f.t==k?'selected':''}>${t.l}</option>`).join('')}</select></div><div><label for="fl${i}">Location</label><select id="fl${i}" data-i="${i}" data-k="loc">${locs.map(l=>`<option value="${esc(l)}" ${f.loc==l?'selected':''}>${l==='VIC'?'Victoria, Australia (priced)':esc(l)+' (carbon only)'}</option>`).join('')}</select></div></div>`).join('');
+ const F=fixedPrice();const rows=S.facs.map(f=>{if(f.loc!=='VIC')return{l:f.n,v:0,t:'price n/a'};const L=loadShape(f);const ex=L.reduce((a,b)=>a+b,0)*(1-S.fix/100-S.ppa/100);const sd=Math.sqrt(last.map(i=>P[i]).reduce((a,v,_,A)=>a+(v-A.reduce((x,y)=>x+y,0)/A.length)**2,0)/365);return{l:f.n,v:Math.max(0,ex),t:fmt(Math.max(0,ex))+' MWh'}});bars($('facBars'),rows);
+ const fl=[];if(S.fixP===''||S.fixP==null)fl.push('Fixed price not entered: using an estimate of '+fmt(F)+' AUD/MWh (last year\'s average market price + 7% + fees). Enter your contract price for accuracy.');if(S.ppa>0&&!(+S.strike))fl.push('PPA strike missing.');if(S.fix+S.ppa>120)fl.push('Fixed + PPA volume is over 120% of your use: you would be over-hedged and exposed if your use falls.');if(S.facs.some(f=>f.loc!=='VIC'))fl.push('Some sites are outside Victoria: their costs are not priced yet, only their carbon.');if(S.bud&&OPT&&OPT.cur.st.p95>S.bud)fl.push('In a 1-in-20 bad year your cost ('+aud(OPT.cur.st.p95)+') would exceed your budget.');
+ $('flags').innerHTML=fl.map(x=>`<div class="note">${esc(x)}</div>`).join('')}
+
+function renderAdvisor(){const o=OPT,b=o.best,c=o.cur;$('aHead').textContent=priced().length?`Recommended: ${label(b.o)}`:'Add a Victoria site to get advice';
+ const seen=new Set(),rows=[];const cand=[{n:'Your current mix',r:c},{n:'Recommended',r:b},...o.all.filter(r=>r.o.h===0&&r.o.p===0).map(r=>({n:'All market price',r})),...o.all.filter(r=>r.o.h===1&&r.o.p===0).map(r=>({n:'All fixed price',r})),...o.all.filter(r=>r.o.h===.5&&r.o.p===0).map(r=>({n:'50/50 split',r})),...o.all.filter(r=>r.o.h===.5&&r.o.p===.3).map(r=>({n:'50% fixed + 30% PPA',r}))];
+ cand.forEach(x=>{if(seen.has(x.n))return;seen.add(x.n);rows.push({l:x.n+' ('+label(x.r.o)+')',v:x.r.score,t:aud(x.r.score),hi:x.n==='Recommended'})});bars($('aBars'),rows);
+ const em0=emissions(c.o),em1=emissions(b.o);const ev=D.ev.filter(e=>e.kind==='price_spike').slice(-1)[0];const imp=D.res.importance.slice(0,3).map(x=>x.label.toLowerCase()).join(', ');
+ const why=[
+ `What changed in the market: in the latest year of data, the Victorian price averaged ${fmt(last.reduce((a,i)=>a+P[i],0)/365)} AUD/MWh, with the worst day at ${fmt(Math.max(...last.map(i=>P[i])))}. The last detected spike was on ${ev?ev.date:'n/a'}.`,
+ `Why: the forecast model's strongest drivers are ${imp}. Hot days and tight supply create rare but very expensive spikes; these are correlations in the data, not proven causes.`,
+ `How it affects you: ${pct(Math.max(0,1-c.o.h-c.o.p))} of your Victorian use is paid at market prices today, so you feel those swings directly.`,
+ `Exposed sites: ${priced().map(f=>f.n).join(', ')||'none'}. Sites outside Victoria are carbon-only for now.`,
+ `Money: expected cost ${aud(c.st.mean)} now vs ${aud(b.st.mean)} recommended; bad-year (worst 5%) cost ${aud(c.st.cvar)} vs ${aud(b.st.cvar)}.`,
+ `Environment: market-based Scope 2 ${fmt(em0.mkt)} t vs ${fmt(em1.mkt)} t CO2e. That is an accounting change; real-world impact depends on whether the PPA adds new renewable capacity.`,
+ `Alternatives considered: ${o.all.length} mixes of fixed share (0–100%), solar PPA (0–50%, capped because one deal should not cover most of your use) and certificates to meet your ${S.ren}% target.`,
+ `Risks: the fixed price ${S.fixP===''?'is an estimate, not a quote':'is your entered price'}; the PPA strike (${S.strike} AUD/MWh) is hypothetical; prices from 2015–2020 may not repeat; daily data hides midday solar price dips.`,
+ `Evidence: AEMO price history, BOM sunshine data, 600 simulated years, and out-of-sample tests (History lab, Forecast).`,
+ `What would change this: a real fixed-price quote lower than ${fmt(fixedPrice()*0.95)} would favour more fixed; a PPA strike above about ${fmt(PPA_BE())} would make the PPA lose money on this history; a change in your risk setting shifts the balance.`];
+ $('aWhy').innerHTML=why.map(x=>`<li>${esc(x)}</li>`).join('')}
+function PPA_BE(){const L=totalLoad();const G=solarShape(last,L);let a=0,b=0;last.forEach((i,j)=>{const g=G[j]*(1-NEG[i]);a+=g*P[i];b+=g});return b?a/b:0}
+
+function renderMarket(){const k=+$('mRange').value,s=Math.max(0,N-k),v=$('mVar').value;const y=D[v].slice(s);const u={p:'AUD/MWh',dem:'GWh per day',tx:'°C',sol:'MJ/m² per day'}[v];
+ line($('mChart'),[{y,c:'var(--teal)',w:1},{y:ma(D[v],30).slice(s),c:'var(--amber)',w:2.5,lab:'30-day avg'}],{x:DT.slice(s),cap:v==='p'?400:null,capNote:v==='p'?'Axis capped at 400':''});
+ const avg=y.reduce((a,b)=>a+b,0)/y.length;const neg=NEG.slice(s).filter(x=>x>0).length;
+ $('mK').innerHTML=[[fmt(avg,1)+' '+u,'average'],[fmt(Math.max(...y),1),'highest day'],[fmt(Math.min(...y),1),'lowest day'],[fmt(neg),'days with some negative prices']].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ $('mNote').textContent='Victoria (AEMO VIC1), '+DT[s]+' to '+DT[N-1]+'. Data ends in October 2020: this is a historical terminal until live feeds are connected.';
+ const med=[...D.grid].sort((a,b)=>a.ci-b.ci)[Math.floor(D.grid.length/2)].ci;bars($('gBars'),[...D.grid].sort((a,b)=>b.ci-a.ci).map(g=>({l:g.c,v:g.ci,t:fmt(g.ci)+' g ('+g.y+')',hi:g.ci>med})))}
+
+function renderForecast(){const f=D.fc;const w=$('fWin').value;const s=w==='all'?0:Math.max(0,f.a.length-+w);
+ line($('fChart'),[{y:f.a.slice(s),c:ink(),w:1.5,lab:'actual'},{y:f.g.slice(s),c:'var(--amber)',w:2,dash:1,lab:'forecast'}],{band:{lo:f.lo.slice(s),hi:f.hi.slice(s)},x:f.d.slice(s),cap:300,capNote:'Axis capped at 300'});
+ const M=D.res.forecast_metrics;const nm={persistence:'Same as yesterday',seasonal_naive:'Same as last week',climatology:'Typical for the month',ridge:'Linear model',gbm_no_weather:'AI model, no weather',gbm:'AI model with weather'};bars($('fBars'),Object.keys(nm).map(k=>({l:nm[k],v:M[k].mae,t:fmt(M[k].mae,1),hi:k==='gbm'})));
+ $('fNote').textContent=`Typical (median) error of the AI model: ${fmt(M.gbm.medae,1)} AUD/MWh. The 80% range contained the actual price ${pct(D.res.interval.cqr_coverage)} of the time. Spike warning: ${fmt(D.res.spike.auc,2)} AUC, but it caught only ${pct(D.res.spike.recall)} of spike days. Weather inputs use observed values as a stand-in for forecasts, so real accuracy will be slightly lower.`;
+ bars($('fImp'),D.res.importance.slice(0,8).map((x,i)=>({l:x.label,v:x.importance,t:fmt(x.importance,3),hi:i==0})))}
+
+function renderWhatIf(){if($('wFix').dataset.init!=='1'){$('wFix').value=S.fix;$('wFix').dataset.init='1'}const g=+$('wGas').value,hd=+$('wHeat').value,rn=+$('wRen').value,dm=+$('wDem').value,fx=+$('wFix').value;
+ $('wGasO').textContent=(g>0?'+':'')+g+'%';$('wHeatO').textContent=hd+' days';$('wRenO').textContent='+'+rn+'%';$('wDemO').textContent=(dm>0?'+':'')+dm+'%';$('wFixO').textContent=fx+'%';
+ const L=totalLoad();const lp=last.map(i=>P[i]);const top=[...lp].sort((a,b)=>b-a).slice(0,18);const hot=top.reduce((a,b)=>a+b,0)/top.length;const order=last.map((i,j)=>j).sort((a,b)=>TX[last[b]]-TX[last[a]]);const heatSet=new Set();for(const j of order){if(heatSet.size>=hd)break;if(lp[j]<hot)heatSet.add(j)}
+ const mod=(p,i,j)=>{let x=heatSet.has(j)?hot:p;x=x*(1+0.6*g/100)*(1-0.4*rn/100);return x};
+ const base=current();const c0=yearCost(last,L,base);const c1=yearCost(last,L,{...base,h:fx/100,dem:1+dm/100},mod);const d=c1-c0;
+ $('wDelta').textContent=(d>=0?'+':'−')+aud(Math.abs(d));$('wDelta').style.color=d>0?'var(--bad)':'var(--good)';
+ $('wTxt').textContent=`Change in yearly cost versus last year's real prices with your current contract (${aud(c0)}). New total: ${aud(c1)}.`;
+ bars($('wBars'),[{l:'Before',v:c0,t:aud(c0)},{l:'After',v:c1,t:aud(c1),hi:true}])}
+
+function renderPPA(){const k=+$('pStrike').value,sh=+$('pShare').value/100,neg=$('pNeg').checked;$('pStrikeO').textContent=k;$('pShareO').textContent=pct(sh);
+ const L=totalLoad();const ml=L.reduce((a,b)=>a+b,0)/365||1;const ms=SOL.reduce((a,b)=>a+b,0)/N;const yr={};let cash=0,mwh=0,cap=0,negd=0;
+ for(let i=0;i<N;i++){let g=SOL[i]/ms*ml*sh;if(neg)g*=1-NEG[i];const c=g*(P[i]-k);const y=DT[i].slice(0,4);yr[y]=(yr[y]||0)+c;cash+=c;mwh+=g;cap+=g*P[i];if(P[i]<k)negd++}
+ bars($('pBars'),Object.entries(yr).map(([y,v])=>({l:y+(y==='2020'?' (to Oct)':''),v,t:(v<0?'−':'')+aud(Math.abs(v)),hi:v<0})));
+ $('pK').innerHTML=[[(cash<0?'−':'')+aud(Math.abs(cash)),'net to you, 2015–2020'],[fmt(cap/mwh||0,1),'solar capture price'],[fmt(PPA_BE(),1),'break-even strike (last year)'],[pct(negd/N),'days below strike']].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}
+
+function renderRisk(){const o=OPT.cur;const s=o.st.all;const lo=s[0],hi=s[s.length-1];const nb=24;const h=new Array(nb).fill(0);s.forEach(v=>h[Math.min(nb-1,Math.floor((v-lo)/(hi-lo||1)*nb))]++);const svg=$('rHist');
+ const draw=()=>{const W=svg.clientWidth||500,H=svg.clientHeight||200,mx=Math.max(...h);const bw=(W-20)/nb;svg.innerHTML=h.map((c,i)=>{const x0=lo+(hi-lo)*i/nb;return`<rect x="${10+i*bw}" y="${H-24-(H-34)*c/mx}" width="${bw-2}" height="${(H-34)*c/mx}" fill="${x0>=o.st.p95?'var(--amber)':'var(--teal)'}" rx="2"/>`}).join('')+`<text x="10" y="${H-6}" font-size="12" fill="var(--sub)">${aud(lo)}</text><text x="${W-10}" y="${H-6}" font-size="12" text-anchor="end" fill="var(--sub)">${aud(hi)}</text>`};
+ if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw());svg._ro.observe(svg)}svg._draw=draw;draw();
+ $('rK').innerHTML=[[aud(o.st.mean),'typical year'],[aud(o.st.p95),'1-in-20 bad year'],[aud(o.st.cvar),'average of worst 5% (CVaR)'],[aud(o.st.cvar-o.st.mean),'extra cost in a bad year']].map(([a,b])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+ const b=OPT.best.st;$('rTxt').innerHTML=`<p>With the recommended mix the worst-5% average would be <b>${esc(aud(b.cvar))}</b> instead of ${esc(aud(o.st.cvar))}.</p>`+(S.bud?`<p>Your budget of ${esc(aud(+S.bud))} is exceeded in ${esc(pct(s.filter(v=>v>+S.bud).length/s.length))} of simulated years.</p>`:'<p class="muted">Add a budget on My company to see how often you would exceed it.</p>')}
+
+function renderCarbon(){const c=emissions(OPT.cur.o),b=emissions(OPT.best.o);$('eK').innerHTML=[[fmt(c.loc)+' t','location-based CO2e'],[fmt(c.mkt)+' t','market-based CO2e'],[fmt(c.cert)+' MWh','certificates counted']].map(([a,x])=>`<div class="kpi"><b>${esc(a)}</b><span>${esc(x)}</span></div>`).join('');
+ bars($('eBars'),[...c.rows.map(r=>({l:r.n,v:r.e,t:fmt(r.e)+' t'})),{l:'Recommended mix (market-based)',v:b.mkt,t:fmt(b.mkt)+' t',hi:true}]);}
+
+function renderHistory(){const B=D.res.backtest;const nm={'Static fixed price (100%)':'All fixed price','Full market index':'All market price','Generic 50/50 hedge':'50/50 split','EnergyIQ adaptive hedge':'EnergyIQ adaptive','EnergyIQ adaptive + 30% solar VPPA':'EnergyIQ adaptive + 30% solar PPA'};
+ bars($('hBars'),B.map(r=>({l:nm[r.strategy],v:r.total_cost,t:aud(r.total_cost),hi:r.strategy.includes('VPPA')})));bars($('hBars2'),B.map(r=>({l:nm[r.strategy],v:r.worst_quarter,t:aud(r.worst_quarter),hi:r.strategy.includes('VPPA')})));
+ const g=k=>B.find(r=>r.strategy===k);const s=D.res.ppa.strike_sensitivity;
+ $('hLearn').innerHTML=[`Over this period, simply buying at market prices was the cheapest hedge-only option (${aud(g('Full market index').total_cost)}), but it had the worst quarter (${aud(g('Full market index').worst_quarter)}).`,
+ `The EnergyIQ adaptive hedge did <b>not</b> beat a simple 50/50 split on cost (${aud(g('EnergyIQ adaptive hedge').total_cost)} vs ${aud(g('Generic 50/50 hedge').total_cost)}); its value was a lower worst quarter. We report this honestly.`,
+ `Adding a 30% solar PPA at a hypothetical 55 AUD/MWh strike was cheapest and least volatile, because Victorian prices in 2016–2020 were well above that strike (a period that included the 2017 Hazelwood coal plant closure). Across strikes of ${s[0].strike}–${s[s.length-1].strike} it still beat the adaptive hedge, but the result depends on that high-price era.`,
+ 'Fixed-price offers are estimated (trailing average + 7%) because historical retail quotes are not public.'].map(x=>`<li>${x}</li>`).join('')}
+
+function renderAlerts(){const k=$('alK').value;const L=totalLoad();const dl=L.reduce((a,b)=>a+b,0)/365;const ex=Math.max(0,1-S.fix/100-S.ppa/100);const names={price_spike:'Price spike',negative_prices:'Negative prices',heat:'Heatwave',demand_record:'Demand record'};
+ const list=D.ev.filter(e=>!k||e.kind===k).slice().reverse().slice(0,40);const idx=Object.fromEntries(DT.map((d,i)=>[d,i]));
+ $('alList').innerHTML=list.map(e=>{const i=idx[e.date];const med=[...P.slice(Math.max(0,i-30),i)].sort((a,b)=>a-b)[15]||P[i];const extra=dl*ex*(P[i]-med);let imp='';
+  if(e.kind==='price_spike'||e.kind==='heat')imp=`Your extra cost that day at today's contract: about ${aud(Math.max(0,extra))} (${pct(ex)} of your use was exposed).`;else if(e.kind==='negative_prices')imp=`A chance to shift flexible load into these hours; a PPA without a negative-price clause would have paid out to the generator.`;else imp='Tight supply conditions; check hedge cover before the next peak season.';
+  return`<div class="ev"><span class="muted">${esc(e.date)}</span><div><span class="k">${esc(names[e.kind])}</span> · ${esc(e.detail)}<br><span>${esc(imp)}</span></div></div>`}).join('')||'<p>No events.</p>'}
+
+const VIEWS={home:renderHome,company:renderCompany,advisor:renderAdvisor,market:renderMarket,forecast:renderForecast,whatif:renderWhatIf,ppa:renderPPA,risk:renderRisk,carbon:renderCarbon,history:renderHistory,alerts:renderAlerts,method:()=>{}};
+const ANCH=['how','tools','faq'];
+let lastV='';
+function route(){let h=location.hash.slice(1);let v=VIEWS[h]?h:'home';const land=v==='home';document.body.classList.toggle('landing',land);
+ document.querySelectorAll('section.v').forEach(s=>s.hidden=s.id!=='v-'+v);document.querySelectorAll('.side a.nv').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(land&&ANCH.includes(h)){document.getElementById(h)?.scrollIntoView()}else if(v!==lastV)window.scrollTo(0,0);lastV=v;globeOn(land);if(D)VIEWS[v]();}
+function cur(){const h=location.hash.slice(1);return VIEWS[h]?h:'home'}
+let tm=null;function changed(rerender=true){save();clearTimeout(tm);tm=setTimeout(()=>{OPT=optimise();const v=cur();if(v!=='company'||rerender)VIEWS[VIEWS[v]?v:'home']();if(v==='company')renderCompany()},150)}
+function snap(){hist.push(JSON.stringify(S));if(hist.length>30)hist.shift()}
+
+// ---------- events ----------
+$('v-company').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){snap();const f=S.facs[+t.dataset.i];f[t.dataset.k]=t.dataset.k==='m'?Math.max(0,+t.value||0):t.value;save();clearTimeout(tm);tm=setTimeout(()=>{OPT=optimise();if(t.tagName==='SELECT')renderCompany();else{const F=document.activeElement?.id;renderCompany();if(F&&$(F)){$(F).focus()}}},400);return}
+ const map={cName:['name',v=>v],cFix:['fix',Number],cFixP:['fixP',v=>v===''?'':Number(v)],cAdd:['add',Number],cPpa:['ppa',Number],cStrike:['strike',Number],cRiskT:['risk',Number],cRen:['ren',Number],cBud:['bud',v=>v===''?'':Number(v)],cRec:['rec',Number]};const m=map[t.id];if(!m)return;snap();S[m[0]]=m[1](t.value);save();
+ ['cFixO','cPpaO','cRenO'].forEach(()=>{});$('cFixO').textContent=S.fix+'%';$('cPpaO').textContent=S.ppa+'%';$('cRenO').textContent=S.ren+'%';clearTimeout(tm);tm=setTimeout(()=>{OPT=optimise();const a=document.activeElement?.id;renderCompany();if(a&&$(a))$(a).focus()},450)});
+$('v-company').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){snap();S.facs.splice(+d.dataset.del,1);changed()}});
+$('addFac').addEventListener('click',()=>{snap();S.facs.push({n:'New site',t:'office',m:1000,loc:'VIC'});changed()});
+$('undo').addEventListener('click',()=>{if(hist.length){S=JSON.parse(hist.pop());changed()}});
+$('reset').addEventListener('click',()=>{snap();S=structuredClone(SAMPLE);changed()});
+['mRange','mVar'].forEach(id=>$(id).addEventListener('change',renderMarket));
+$('fWin').addEventListener('change',renderForecast);
+['wGas','wHeat','wRen','wDem','wFix'].forEach(id=>$(id).addEventListener('input',renderWhatIf));
+$('wReset').addEventListener('click',()=>{['wGas','wHeat','wRen','wDem'].forEach(id=>$(id).value=0);$('wFix').value=S.fix;renderWhatIf()});
+['pStrike','pShare','pNeg'].forEach(id=>$(id).addEventListener('input',renderPPA));
+$('alK').addEventListener('change',renderAlerts);
+window.addEventListener('hashchange',route);
+
+// AI advisor (Claude), opt-in
+let sampleFn=null;
+(async()=>{try{sampleFn=await window.claude?.use?.('sample')}catch(e){}if(!sampleFn){const pn=$('aiGo').closest('.panel');if(pn)pn.hidden=true}})();
+let ac=null;
+$('aiGo').addEventListener('click',async()=>{if(!$('aiOk').checked){$('aiSt').textContent='Tick the box first to allow sending summary numbers.';return}if(!sampleFn){$('aiSt').textContent='AI is not available in this view.';return}
+ const o=OPT;const facts={market:'Victoria, Australia wholesale (AEMO VIC1), historical data 2015-2020',current_mix:label(o.cur.o),recommended_mix:label(o.best.o),expected_cost_current:Math.round(o.cur.st.mean),expected_cost_recommended:Math.round(o.best.st.mean),cvar95_current:Math.round(o.cur.st.cvar),cvar95_recommended:Math.round(o.best.st.cvar),fixed_price_AUD_MWh:Math.round(fixedPrice()),fixed_price_is_estimate:S.fixP==='',ppa_strike_hypothetical:S.strike,renewable_target_pct:S.ren,risk_weight:S.risk,annual_mwh_priced:Math.round(o.L.reduce((a,b)=>a+b,0)),reasoning_points:[...$('aWhy').children].map(li=>li.textContent)};
+ const prompt=`You are EnergyIQ's procurement advisor. Use ONLY the verified numbers in this JSON; do not invent prices, offers or causes. Say when something is an estimate or hypothetical. Currency AUD. Plain language for a non-expert. Decision support only, not financial advice.\n\nDATA:\n${JSON.stringify(facts)}\n\nQUESTION: ${$('aiQ').value.slice(0,800)}`;
+ ac?.abort();ac=new AbortController();$('aiOut').hidden=false;$('aiOut').textContent='Thinking…';$('aiSt').textContent='';
+ try{const r=await sampleFn(prompt,{signal:ac.signal,modelTier:'default',onText:({text})=>{$('aiOut').textContent=text}});$('aiOut').textContent=r.text}catch(e){$('aiOut').textContent=e?.code==='rate_limited'?'Too many questions right now. Try again in a minute.':e?.code==='not_granted'?'AI access was not granted.':'Could not get an answer.'}});
+
+// installable web app (PWA) outside Claude
+let bip=null;
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claude.ai')&&!location.hostname.includes('claudeusercontent')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;const b=$('install');b.textContent='Install app';b.style.display='inline-flex';b.onclick=async()=>{bip.prompt();await bip.userChoice.catch(()=>{});b.style.display='none'}});
+// desktop install (inside Claude)
+(async()=>{try{const d=await window.claude?.use?.('desktop');const st=await d?.install?.state?.();if(st==='available'){const b=$('install');b.style.display='inline-flex';b.addEventListener('click',()=>d.install.request())}else if(st==='installed'&&d.install.open){const b=$('install');b.textContent='Open desktop app';b.style.display='inline-flex';b.addEventListener('click',()=>d.install.open())}}catch(e){}})();
+
+const FEATS=[['advisor','Advisor','The best mix of fixed price, market price and renewables for your goals, with ten reasons.','M4 20h16M6 16l4-5 4 3 5-7'],
+['whatif','What if?','Heatwaves, gas shocks, new contracts: see your bill move before it happens.','M4 12h4l3-7 4 14 3-7h2'],
+['ppa','Renewable deals','Replay a solar PPA on real prices and sunshine. Find your break-even strike.','M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2M12 8a4 4 0 100 8 4 4 0 000-8z'],
+['risk','Risk','600 possible years through your contracts. Know your 1-in-20 bad year.','M3 20h18M6 20V10M10 20V6M14 20v-8M18 20v-4'],
+['carbon','Carbon','Location- and market-based Scope 2, without double counting or green claims you can\'t back up.','M5 19c8 0 14-6 14-14C11 5 5 11 5 19zm0 0l7-7'],
+['alerts','Alerts','Price spikes, negative prices and heatwaves, translated into what they cost you.','M12 4a6 6 0 016 6v4l2 3H4l2-3v-4a6 6 0 016-6zM10 20h4']];
+function renderLanding(){$('featList').innerHTML=FEATS.map(f=>`<a class="feat" href="#${f[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f[3]}"/></svg><h3>${f[1]}</h3><p>${esc(f[2])}</p></a>`).join('');
+ if(D){const m=D.res.forecast_metrics;$('sErr').textContent=Math.round((1-m.gbm.mae/m.persistence.mae)*100)+'%';$('sEv').textContent=D.ev.length}}
+renderLanding();
+
+// ---------- globe (NASA city lights) ----------
+let G=null,gOn=false;
+function globeOn(v){gOn=v;if(v&&!G)initGlobe();if(v&&G&&!G.run){G.run=true;requestAnimationFrame(G.tick)}}
+function initGlobe(){if(!window.THREE){window.addEventListener('load',()=>{if(gOn&&!G&&window.THREE)initGlobe()},{once:true});return}
+ const T=window.THREE,cv=$('globe');let r;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+ r.setPixelRatio(Math.min(2,devicePixelRatio));const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,100);cam.position.z=5.2;
+ const ld=new T.TextureLoader();const vs='varying vec2 vUv;varying vec3 vN;void main(){vUv=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}';
+ const mat=new T.ShaderMaterial({uniforms:{dayT:{value:ld.load('img/earth_day.jpg')},nightT:{value:ld.load('img/earth_lights.jpg')}},vertexShader:vs,
+  fragmentShader:'uniform sampler2D dayT,nightT;varying vec2 vUv;varying vec3 vN;void main(){vec3 d=texture2D(dayT,vUv).rgb;vec3 n=texture2D(nightT,vUv).rgb;float rim=pow(1.0-max(dot(vN,vec3(0.,0.,1.)),0.),2.5);vec3 c=d*vec3(.07,.11,.17)+pow(n,vec3(1.3))*vec3(1.6,.95,.45)*1.5+rim*vec3(.15,.4,.75)*.7;gl_FragColor=vec4(c,1.);}'});
+ const grp=new T.Group();const earth=new T.Mesh(new T.SphereGeometry(1,96,96),mat);grp.add(earth);
+ const atm=new T.Mesh(new T.SphereGeometry(1.14,64,64),new T.ShaderMaterial({vertexShader:vs,fragmentShader:'varying vec3 vN;void main(){float i=pow(max(.72-dot(vN,vec3(0.,0.,1.)),0.),3.);gl_FragColor=vec4(.35,.65,1.,1.)*i;}',side:T.BackSide,blending:T.AdditiveBlending,transparent:true}));grp.add(atm);
+ grp.rotation.x=.38;earth.rotation.y=-2.2;sc.add(grp);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(w>760){grp.position.set(w/h*.95,-.05,0);grp.scale.setScalar(1.25)}else{grp.position.set(0,-1.55,0);grp.scale.setScalar(1.15)}r.render(sc,cam)}
+ const gro=new ResizeObserver(size);gro.observe(cv);
+ G={run:false,tick:()=>{if(!gOn){G.run=false;return}if(!still)earth.rotation.y+=.0011;r.render(sc,cam);if(still){G.run=false;return}requestAnimationFrame(G.tick)}};size();G.run=true;requestAnimationFrame(G.tick)}
+
+// boot
+route();
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;prep();OPT=optimise();renderLanding();route()}).catch(()=>{$('hCost').textContent='Data failed to load';});
+}
+</script>
+</body>
+</html>

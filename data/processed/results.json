@@ -1,0 +1,217 @@
+{
+ "forecast_metrics": {
+  "persistence": {
+   "mae": 43.267440745342036,
+   "rmse": 272.1155007013017,
+   "medae": 11.202307127484353
+  },
+  "seasonal_naive": {
+   "mae": 56.59366566947923,
+   "rmse": 307.91111236246803,
+   "medae": 18.076880700176716
+  },
+  "climatology": {
+   "mae": 51.46867495231811,
+   "rmse": 222.47744047389196,
+   "medae": 31.80242238832166
+  },
+  "ridge": {
+   "mae": 57.28989953726073,
+   "rmse": 258.2305324177329,
+   "medae": 18.75930724077748
+  },
+  "gbm_no_weather": {
+   "mae": 32.03803481830406,
+   "rmse": 217.38415133018967,
+   "medae": 10.585542259695512
+  },
+  "gbm": {
+   "mae": 30.52490284346755,
+   "rmse": 213.9389244216355,
+   "medae": 10.2231799071605
+  }
+ },
+ "interval": {
+  "p10_p90_coverage": 0.6093023255813953,
+  "cqr_coverage": 0.7751937984496124,
+  "nominal": 0.8
+ },
+ "spike": {
+  "n_spike_days": 55,
+  "auc": 0.9167026194144838,
+  "precision": 0.5238095238095238,
+  "recall": 0.2
+ },
+ "importance": [
+  {
+   "feature": "p_lag1",
+   "label": "Yesterday's price",
+   "importance": 0.1969401164211723
+  },
+  {
+   "feature": "p_ma7",
+   "label": "7-day average price",
+   "importance": 0.04304069905065057
+  },
+  {
+   "feature": "tmax_c",
+   "label": "Max temperature",
+   "importance": 0.019188156661728784
+  },
+  {
+   "feature": "dow",
+   "label": "Day of week",
+   "importance": 0.015555408033217744
+  },
+  {
+   "feature": "p_lag7",
+   "label": "Price a week ago",
+   "importance": 0.012113151306411527
+  },
+  {
+   "feature": "d_lag1",
+   "label": "Yesterday's demand",
+   "importance": 0.0060283369236212355
+  },
+  {
+   "feature": "d_lag7",
+   "label": "Demand a week ago",
+   "importance": 0.0017830556034523297
+  },
+  {
+   "feature": "tmin_c",
+   "label": "Min temperature",
+   "importance": 0.0017321618755225614
+  },
+  {
+   "feature": "solar_mj_m2",
+   "label": "Solar exposure",
+   "importance": 0.0016633525468414457
+  },
+  {
+   "feature": "rain_mm",
+   "label": "Rainfall",
+   "importance": 0.0016514451243814844
+  },
+  {
+   "feature": "holiday",
+   "label": "Public holiday",
+   "importance": 0.0015340928363092616
+  },
+  {
+   "feature": "p_sd30",
+   "label": "30-day price volatility",
+   "importance": 0.0014699241949887947
+  },
+  {
+   "feature": "month",
+   "label": "Month",
+   "importance": 0.0013298953352419928
+  },
+  {
+   "feature": "school_day",
+   "label": "School day",
+   "importance": 0.00021198951656737353
+  }
+ ],
+ "monthly_mae": {
+  "last_month": 27.67886600361908,
+  "trailing_12m": 30.15691109971898,
+  "same_month_last_year": 41.44998404135987,
+  "trailing_3m": 27.91295257296271
+ },
+ "backtest": [
+  {
+   "strategy": "Static fixed price (100%)",
+   "total_cost": 7436958.204060648,
+   "avg_price": 104.34968242934755,
+   "quarterly_sd": 122055.37982798998,
+   "worst_quarter": 582310.6031226877,
+   "cvar_quarter": 571310.1626218613,
+   "avg_hedge": 1.0,
+   "renewable_mwh": 0.0
+  },
+  {
+   "strategy": "Full market index",
+   "total_cost": 7249312.676020208,
+   "avg_price": 101.71678458011453,
+   "quarterly_sd": 149085.47789599086,
+   "worst_quarter": 863393.4481718806,
+   "cvar_quarter": 679593.0809853864,
+   "avg_hedge": 0.0,
+   "renewable_mwh": 0.0
+  },
+  {
+   "strategy": "Generic 50/50 hedge",
+   "total_cost": 7343135.440040428,
+   "avg_price": 103.03323350473106,
+   "quarterly_sd": 113140.36111133356,
+   "worst_quarter": 653877.5428341611,
+   "cvar_quarter": 580809.076131605,
+   "avg_hedge": 0.5,
+   "renewable_mwh": 0.0
+  },
+  {
+   "strategy": "EnergyIQ adaptive hedge",
+   "total_cost": 7368576.138566062,
+   "avg_price": 103.39019783599234,
+   "quarterly_sd": 112338.67505827607,
+   "worst_quarter": 582310.6031226877,
+   "cvar_quarter": 571310.1626218613,
+   "avg_hedge": 0.8947368421052632,
+   "renewable_mwh": 0.0
+  },
+  {
+   "strategy": "EnergyIQ adaptive + 30% solar VPPA",
+   "total_cost": 6619588.566080964,
+   "avg_price": 92.88097979444497,
+   "quarterly_sd": 77955.42177881394,
+   "worst_quarter": 482718.2380912732,
+   "cvar_quarter": 478660.99911683146,
+   "avg_hedge": 0.6,
+   "renewable_mwh": 20796.30636686781
+  }
+ ],
+ "n_events": 103,
+ "ppa": {
+  "solar_capture_discount": 0.05698994591773565,
+  "vppa_full_period_per_mwh_gen": {
+   "settlement": 256261.94511033624,
+   "mwh": 9922.438416582325,
+   "capture_price": 80.82650900428594,
+   "baseload_price": 76.07955385057465,
+   "worst_month_hint": -373.14950296077046
+  },
+  "strike_sensitivity": [
+   {
+    "strike": 45,
+    "vppa_total": 6411625.5024122875,
+    "adaptive_total": 7368576.138566062
+   },
+   {
+    "strike": 55,
+    "vppa_total": 6619588.566080964,
+    "adaptive_total": 7368576.138566062
+   },
+   {
+    "strike": 65,
+    "vppa_total": 6827551.629749643,
+    "adaptive_total": 7368576.138566062
+   },
+   {
+    "strike": 75,
+    "vppa_total": 7035514.693418321,
+    "adaptive_total": 7368576.138566062
+   },
+   {
+    "strike": 85,
+    "vppa_total": 7243477.757087,
+    "adaptive_total": 7368576.138566062
+   }
+  ]
+ },
+ "test_period": [
+  "2019-01-01",
+  "2020-10-06"
+ ]
+}
