@@ -1,0 +1,51 @@
+name: Ingest US markets (all ISOs + EIA-930)
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ["ingest/ingest_us.py", ".github/workflows/ingest-us.yml"]
+  schedule:
+    - cron: "47 20 * * *"   # daily, after day-ahead markets publish (default branch only)
+permissions:
+  contents: write
+concurrency: { group: ingest-us, cancel-in-progress: false }
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [CAISO, MISO, PJM, NYISO, ISONE, SPP, EIA930]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "gridstatus==0.37.0" openpyxl requests
+      - run: python ingest/ingest_us.py ${{ matrix.market }} data/us
+        env:
+          PJM_API_KEY: ${{ secrets.PJM_API_KEY }}
+          BUDGET_S: "3000"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: us-${{ matrix.market }}
+          path: data/us/
+          retention-days: 3
+  commit:
+    needs: market
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: _art }
+      - name: Merge and commit
+        run: |
+          mkdir -p data/us
+          for d in _art/us-*; do cp -r "$d"/* data/us/ 2>/dev/null || true; done
+          git config user.name "energyiq-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/us
+          git diff --cached --quiet || git commit -m "data: US markets ingest $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase -q origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
