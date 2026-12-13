@@ -1,0 +1,57 @@
+{
+ "id": "SOUTHEAST",
+ "name": "Southeast (no wholesale market)",
+ "tz": {
+  "std": -5,
+  "dst": true,
+  "names": [
+   "EST",
+   "EDT"
+  ]
+ },
+ "has_prices": false,
+ "locs": {},
+ "files": {},
+ "hubs": [],
+ "zones": [],
+ "ref": null,
+ "city1": "Atlanta",
+ "city2": "Charlotte",
+ "solar_site": [
+  32.6,
+  -83.6
+ ],
+ "bas": {
+  "SOCO": "Southern Company (GA, AL, MS)",
+  "TVA": "Tennessee Valley Authority",
+  "DUK": "Duke Energy Carolinas",
+  "CPLE": "Duke Energy Progress East",
+  "SC": "Santee Cooper",
+  "SCEG": "Dominion SC",
+  "FPL": "Florida Power & Light",
+  "FPC": "Duke Energy Florida",
+  "TEC": "Tampa Electric",
+  "JEA": "JEA (Jacksonville)",
+  "LGEE": "LG&E and KU (Kentucky)"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25867,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "weather": {
+   "ok": true,
+   "cities": [
+    "Atlanta",
+    "Charlotte"
+   ],
+   "solar_site": [
+    32.6,
+    -83.6
+   ],
+   "issued_utc": "2026-12-13T17:57+00:00",
+   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+  }
+ },
+ "last_price_utc": null,
+ "built_utc": "2026-12-13T18:53+00:00"
+}

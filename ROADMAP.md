@@ -18,8 +18,8 @@ Primary market is now **ERCOT (Texas)**. The Victoria, Australia build is kept a
 | 4 | Week-ahead and next-24h model using Open-Meteo forecast archive | Section F asks for 7-day horizon | 2 days | $0 |
 | 5 | Utility tariff import (OpenEI URDB) for TDU/demand charges | Replace delivery assumptions | 2 days | $0 (free key) |
 | 6 | 4CP transmission-charge model for batteries/DR | Largest C&I flexibility value in ERCOT | 2 days | $0 |
-| 7 | PJM, MISO, CAISO via gridstatus (same schema) | Multi-market | 3–5 days each | $0 (PJM key free) |
-| 8 | Hourly emission factors (ERCOT fuel mix × eGRID fuel rates, or WattTime/Electricity Maps) | Real hourly matching | 2 days | $0 / paid API optional |
+| 7 | Trained day-ahead models per ISO (same method as ERCOT) replacing baselines; PJM once the free key is added | Multi-market forecasts | 2–3 days | $0 |
+| 8 | Hourly emission factors for ERCOT too (other markets done via EIA-930) | Consistent hourly matching | 1 day | $0 |
 | 9 | Server API (`/api/v1/...`) on a free tier, only if a private key is needed | Keys must never sit in browser JS | 3 days | $0–7/mo |
 | 10 | PPA forward curves / LevelTen price index | Replace replay with market quotes | — | Paid licence; ask Will first |
 

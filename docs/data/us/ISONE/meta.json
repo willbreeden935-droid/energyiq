@@ -1,0 +1,96 @@
+{
+ "id": "ISONE",
+ "name": "New England (ISO-NE)",
+ "tz": {
+  "std": -5,
+  "dst": true,
+  "names": [
+   "EST",
+   "EDT"
+  ]
+ },
+ "has_prices": true,
+ "locs": {
+  ".H.INTERNAL_HUB": "Mass Hub (internal hub)",
+  ".Z.CONNECTICUT": "Connecticut",
+  ".Z.MAINE": "Maine",
+  ".Z.NEMASSBOST": "NE Mass & Boston",
+  ".Z.NEWHAMPSHIRE": "New Hampshire",
+  ".Z.RHODEISLAND": "Rhode Island",
+  ".Z.SEMASS": "SE Massachusetts",
+  ".Z.VERMONT": "Vermont",
+  ".Z.WCMASS": "W/C Massachusetts"
+ },
+ "files": {
+  ".H.INTERNAL_HUB": "p_.H.INTERNAL_HUB.json",
+  ".Z.CONNECTICUT": "p_.Z.CONNECTICUT.json",
+  ".Z.MAINE": "p_.Z.MAINE.json",
+  ".Z.NEMASSBOST": "p_.Z.NEMASSBOST.json",
+  ".Z.NEWHAMPSHIRE": "p_.Z.NEWHAMPSHIRE.json",
+  ".Z.RHODEISLAND": "p_.Z.RHODEISLAND.json",
+  ".Z.SEMASS": "p_.Z.SEMASS.json",
+  ".Z.VERMONT": "p_.Z.VERMONT.json",
+  ".Z.WCMASS": "p_.Z.WCMASS.json"
+ },
+ "hubs": [
+  ".H.INTERNAL_HUB"
+ ],
+ "zones": [
+  ".Z.CONNECTICUT",
+  ".Z.MAINE",
+  ".Z.NEMASSBOST",
+  ".Z.NEWHAMPSHIRE",
+  ".Z.RHODEISLAND",
+  ".Z.SEMASS",
+  ".Z.VERMONT",
+  ".Z.WCMASS"
+ ],
+ "ref": ".H.INTERNAL_HUB",
+ "city1": "Boston",
+ "city2": "Hartford",
+ "solar_site": [
+  42.4,
+  -72.4
+ ],
+ "bas": {
+  "ISNE": "ISO-NE"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25877,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "da": {
+   "rows": 232848,
+   "first": "2024-01-01 05:00:00+00:00",
+   "last": "2026-12-14 04:00:00+00:00",
+   "new_chunks": 155,
+   "errors": []
+  },
+  "notes": [
+   "rt: time budget reached, backfill continues next run"
+  ],
+  "rt": {
+   "rows": 174807,
+   "first": "2024-09-20 04:00:00+00:00",
+   "last": "2026-12-13 17:00:00+00:00",
+   "new_chunks": 117,
+   "errors": []
+  },
+  "weather": {
+   "ok": true,
+   "cities": [
+    "Boston",
+    "Hartford"
+   ],
+   "solar_site": [
+    42.4,
+    -72.4
+   ],
+   "issued_utc": "2026-12-13T17:57+00:00",
+   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+  },
+  "seconds": 3008
+ },
+ "last_price_utc": "2026-12-14T04:00Z",
+ "built_utc": "2026-12-13T18:53+00:00"
+}

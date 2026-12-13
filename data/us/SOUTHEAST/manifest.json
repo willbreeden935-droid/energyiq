@@ -1,0 +1,31 @@
+{
+ "market": "SOUTHEAST",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "Southeast (no wholesale market)",
+ "bas": [
+  "SOCO",
+  "TVA",
+  "DUK",
+  "CPLE",
+  "SC",
+  "SCEG",
+  "FPL",
+  "FPC",
+  "TEC",
+  "JEA",
+  "LGEE"
+ ],
+ "weather": {
+  "ok": true,
+  "cities": [
+   "Atlanta",
+   "Charlotte"
+  ],
+  "solar_site": [
+   32.6,
+   -83.6
+  ],
+  "issued_utc": "2026-12-13T17:57+00:00",
+  "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+ }
+}

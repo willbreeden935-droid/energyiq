@@ -209,6 +209,10 @@ svg.ch text{font-family:Manrope,sans-serif}
 .tip{font:12.5px var(--mono);fill:var(--ink)}
 #loading{margin-bottom:18px}
 main:focus{outline:none}
+.side .mk{margin:0 8px 10px}.side .mk label{color:#9fb3ab;font-size:12.5px;margin:0 0 4px}.side .mk select{background:#16282c;color:#eef2ee;border-color:#2c4248;min-height:40px;padding:8px 10px;font-size:15px}
+@media(max-width:900px){.side .mk{flex:none;margin:0 6px}.side .mk label{display:none}.side .mk select{width:auto;max-width:210px}}
+#main.busy{opacity:.5;pointer-events:none}
+section.v.nomkt>:not(.ptop):not(.nomsg){display:none!important}
 [hidden]{display:none!important}
 .bars .t>.f,.bars .t{display:block}
 @media(min-width:601px){#lvMix .b{grid-template-columns:minmax(0,9em) minmax(0,1fr) 9em}}
@@ -270,6 +274,7 @@ ul{padding-left:1.2em}li{margin:5px 0}
 <div class="app">
  <aside class="side">
   <a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1d7a6b"/><path d="M7 19a9 9 0 0 1 18 0" fill="none" stroke="#f6f4ee" stroke-opacity=".35" stroke-width="2.6" stroke-linecap="round"/><path d="M7 19a9 9 0 0 1 12.4-8.4" fill="none" stroke="#f0913a" stroke-width="2.6" stroke-linecap="round"/><path d="M16 19 21.6 12.1" stroke="#f6f4ee" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="19" r="2.4" fill="#f6f4ee"/></svg>EnergyIQ</a>
+  <div class="mk"><label for="mkSel">Market or region</label><select id="mkSel"><option>Texas (ERCOT)</option></select></div>
   <a class="nv" href="#home"><span>←</span>Home</a>
   <h4>Today</h4>
   <a class="nv" href="#exec"><span>1</span>Executive dashboard</a>
@@ -303,10 +308,10 @@ ul{padding-left:1.2em}li{margin:5px 0}
 
 <!-- 2 -->
 <section class="v" id="v-live" hidden>
- <div class="ptop"><div><div class="crumb">2 · Live electricity markets</div><h2>ERCOT <em>prices</em>, load and fuel mix</h2></div><button class="ghost" id="lvCsv" type="button">Download CSV</button></div>
- <div class="what"><b>Recent, not real-time.</b> Prices are hourly settlement point prices published by ERCOT. Times are US Central, shown as CST or CDT. Day-ahead prices for tomorrow are known today; real-time prices arrive after each hour.</div>
+ <div class="ptop"><div><div class="crumb">2 · Live electricity markets</div><h2 id="lvTitle">ERCOT <em>prices</em>, load and fuel mix</h2></div><button class="ghost" id="lvCsv" type="button">Download CSV</button></div>
+ <div class="what" id="lvNote"></div>
  <div class="row sel">
-  <div><label for="lvMarket">Market</label><select id="lvMarket"><option value="ERCOT">ERCOT (Texas)</option><option disabled>PJM (planned)</option><option disabled>MISO (planned)</option><option disabled>CAISO (planned)</option></select></div>
+  <div><label for="lvMarket">Market</label><select id="lvMarket"></select></div>
   <div><label for="lvLoc">Location</label><select id="lvLoc"></select></div>
   <div><label for="lvH">Window</label><select id="lvH"><option value="48">Last 48 hours</option><option value="168" selected>Last 7 days</option><option value="720">Last 30 days</option><option value="8760">Last 12 months (daily)</option></select></div>
  </div>

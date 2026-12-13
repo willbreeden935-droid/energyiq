@@ -6,11 +6,11 @@ import numpy as np
 from . import data
 
 
-def profile(lat=30.89, lon=-102.88) -> pd.Series:
+def profile(lat=30.89, lon=-102.88, path=None) -> pd.Series:
     import pvlib
-    w = pd.read_csv(data.D / "solar_site_weather.csv.gz")
+    w = pd.read_csv(path or (data.D / "solar_site_weather.csv.gz"))
     # Open-Meteo radiation at time T is the mean of the PRECEDING hour -> relabel as hour-beginning T-1h
-    w["start"] = pd.to_datetime(w["start"]).dt.tz_localize("UTC") - pd.Timedelta(hours=1)
+    w["start"] = pd.to_datetime(w["start"], utc=True) - pd.Timedelta(hours=1)
     w = w.set_index("start")
     mid = w.index + pd.Timedelta(minutes=30)  # sun position at mid-hour
     sp = pvlib.solarposition.get_solarposition(mid, lat, lon)

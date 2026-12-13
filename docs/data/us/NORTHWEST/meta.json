@@ -1,0 +1,44 @@
+{
+ "id": "NORTHWEST",
+ "name": "Northwest (no wholesale market)",
+ "tz": {
+  "std": -8,
+  "dst": true,
+  "names": [
+   "PST",
+   "PDT"
+  ]
+ },
+ "has_prices": false,
+ "locs": {},
+ "files": {},
+ "hubs": [],
+ "zones": [],
+ "ref": null,
+ "city1": "Portland",
+ "city2": "Seattle",
+ "solar_site": [
+  45.7,
+  -120.6
+ ],
+ "bas": {
+  "BPAT": "Bonneville Power (Pacific NW)",
+  "PACW": "PacifiCorp West",
+  "PGE": "Portland General Electric",
+  "PSEI": "Puget Sound Energy",
+  "AVA": "Avista",
+  "IPCO": "Idaho Power",
+  "NWMT": "NorthWestern Montana"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25867,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "weather": {
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60)"
+  }
+ },
+ "last_price_utc": null,
+ "built_utc": "2026-12-13T18:53+00:00"
+}

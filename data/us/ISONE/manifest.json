@@ -1,0 +1,58 @@
+{
+ "market": "ISONE",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "New England (ISO-NE)",
+ "da": {
+  "rows": 232848,
+  "locations": [
+   ".H.INTERNAL_HUB",
+   ".Z.CONNECTICUT",
+   ".Z.MAINE",
+   ".Z.NEMASSBOST",
+   ".Z.NEWHAMPSHIRE",
+   ".Z.RHODEISLAND",
+   ".Z.SEMASS",
+   ".Z.VERMONT",
+   ".Z.WCMASS"
+  ],
+  "first": "2024-01-01 05:00:00+00:00",
+  "last": "2026-12-14 04:00:00+00:00",
+  "new_chunks": 155,
+  "errors": []
+ },
+ "notes": [
+  "rt: time budget reached, backfill continues next run"
+ ],
+ "rt": {
+  "rows": 174807,
+  "locations": [
+   ".H.INTERNAL_HUB",
+   ".Z.CONNECTICUT",
+   ".Z.MAINE",
+   ".Z.NEMASSBOST",
+   ".Z.NEWHAMPSHIRE",
+   ".Z.RHODEISLAND",
+   ".Z.SEMASS",
+   ".Z.VERMONT",
+   ".Z.WCMASS"
+  ],
+  "first": "2024-09-20 04:00:00+00:00",
+  "last": "2026-12-13 17:00:00+00:00",
+  "new_chunks": 117,
+  "errors": []
+ },
+ "weather": {
+  "ok": true,
+  "cities": [
+   "Boston",
+   "Hartford"
+  ],
+  "solar_site": [
+   42.4,
+   -72.4
+  ],
+  "issued_utc": "2026-12-13T17:57+00:00",
+  "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+ },
+ "seconds": 3008
+}

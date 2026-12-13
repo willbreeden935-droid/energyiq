@@ -1,0 +1,46 @@
+{
+ "id": "SOUTHWEST",
+ "name": "Southwest & Rockies (no wholesale market)",
+ "tz": {
+  "std": -7,
+  "dst": true,
+  "names": [
+   "MST",
+   "MDT"
+  ]
+ },
+ "has_prices": false,
+ "locs": {},
+ "files": {},
+ "hubs": [],
+ "zones": [],
+ "ref": null,
+ "city1": "Phoenix",
+ "city2": "Denver",
+ "solar_site": [
+  33.3,
+  -112.6
+ ],
+ "bas": {
+  "AZPS": "Arizona Public Service",
+  "SRP": "Salt River Project",
+  "TEPC": "Tucson Electric",
+  "PNM": "PNM (New Mexico)",
+  "EPE": "El Paso Electric",
+  "NEVP": "NV Energy",
+  "PACE": "PacifiCorp East",
+  "PSCO": "Xcel Colorado",
+  "WACM": "WAPA Rocky Mountain"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25867,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "weather": {
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='previous-runs-api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
+  }
+ },
+ "last_price_utc": null,
+ "built_utc": "2026-12-13T18:53+00:00"
+}

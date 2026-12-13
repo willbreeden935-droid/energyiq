@@ -3,14 +3,18 @@
   const E = {};
   // ---------- time: US Central with DST (2nd Sun Mar 02:00 local -> 1st Sun Nov 02:00 local) ----------
   function nthSunday(y, m, n) { const d = new Date(Date.UTC(y, m, 1)); const first = (7 - d.getUTCDay()) % 7 + 1; return first + 7 * (n - 1); }
+  // Time zone: standard UTC offset (hours) and whether US DST applies. Default US Central.
+  E.TZ = { std: -6, dst: true, names: ['CST', 'CDT'] };
+  E.setTZ = function (std, dst, names) { E.TZ = { std, dst, names }; };
   E.isDST = function (ms) {
-    const y = new Date(ms).getUTCFullYear();
-    const start = Date.UTC(y, 2, nthSunday(y, 2, 2), 8);  // 02:00 CST = 08:00 UTC
-    const end = Date.UTC(y, 10, nthSunday(y, 10, 1), 7);  // 02:00 CDT = 07:00 UTC
+    if (!E.TZ.dst) return false;
+    const y = new Date(ms).getUTCFullYear(), std = -E.TZ.std;
+    const start = Date.UTC(y, 2, nthSunday(y, 2, 2), 2 + std);      // 02:00 local standard time
+    const end = Date.UTC(y, 10, nthSunday(y, 10, 1), 1 + std);      // 02:00 local daylight time
     return ms >= start && ms < end;
   };
   E.local = function (ms) {
-    const off = E.isDST(ms) ? -5 : -6; const d = new Date(ms + off * 3600e3);
+    const off = E.TZ.std + (E.isDST(ms) ? 1 : 0); const d = new Date(ms + off * 3600e3);
     return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), dow: (d.getUTCDay() + 6) % 7, off };
   };
   E.calendar = function (t0ms, n) {

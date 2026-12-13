@@ -1,0 +1,49 @@
+{
+ "id": "PJM",
+ "name": "Mid-Atlantic & Ohio Valley (PJM)",
+ "tz": {
+  "std": -5,
+  "dst": true,
+  "names": [
+   "EST",
+   "EDT"
+  ]
+ },
+ "has_prices": false,
+ "locs": {},
+ "files": {},
+ "hubs": [],
+ "zones": [],
+ "ref": null,
+ "city1": "Philadelphia",
+ "city2": "Columbus",
+ "solar_site": [
+  37.6,
+  -77.9
+ ],
+ "bas": {
+  "PJM": "PJM"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25867,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "blocked": "PJM_API_KEY secret not set (free key from https://dataminer2.pjm.com/)",
+  "weather": {
+   "ok": true,
+   "cities": [
+    "Philadelphia",
+    "Columbus"
+   ],
+   "solar_site": [
+    37.6,
+    -77.9
+   ],
+   "issued_utc": "2026-12-13T17:57+00:00",
+   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+  },
+  "seconds": 3
+ },
+ "last_price_utc": null,
+ "built_utc": "2026-12-13T18:53+00:00"
+}

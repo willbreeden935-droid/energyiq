@@ -1,0 +1,20 @@
+{
+ "market": "PJM",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "Mid-Atlantic & Ohio Valley (PJM)",
+ "blocked": "PJM_API_KEY secret not set (free key from https://dataminer2.pjm.com/)",
+ "weather": {
+  "ok": true,
+  "cities": [
+   "Philadelphia",
+   "Columbus"
+  ],
+  "solar_site": [
+   37.6,
+   -77.9
+  ],
+  "issued_utc": "2026-12-13T17:57+00:00",
+  "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+ },
+ "seconds": 3
+}

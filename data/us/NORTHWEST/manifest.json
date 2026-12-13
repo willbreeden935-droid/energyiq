@@ -1,0 +1,18 @@
+{
+ "market": "NORTHWEST",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "Northwest (no wholesale market)",
+ "bas": [
+  "BPAT",
+  "PACW",
+  "PGE",
+  "PSEI",
+  "AVA",
+  "IPCO",
+  "NWMT"
+ ],
+ "weather": {
+  "ok": false,
+  "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=60)"
+ }
+}
