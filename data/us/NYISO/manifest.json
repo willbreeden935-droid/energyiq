@@ -1,0 +1,59 @@
+{
+ "market": "NYISO",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "New York (NYISO)",
+ "da": {
+  "rows": 284856,
+  "locations": [
+   "CAPITL",
+   "CENTRL",
+   "DUNWOD",
+   "GENESE",
+   "HUD VL",
+   "LONGIL",
+   "MHK VL",
+   "MILLWD",
+   "N.Y.C.",
+   "NORTH",
+   "WEST"
+  ],
+  "first": "2024-01-01 05:00:00+00:00",
+  "last": "2026-12-15 04:00:00+00:00",
+  "new_chunks": 78,
+  "errors": []
+ },
+ "rt": {
+  "rows": 284482,
+  "locations": [
+   "CAPITL",
+   "CENTRL",
+   "DUNWOD",
+   "GENESE",
+   "HUD VL",
+   "LONGIL",
+   "MHK VL",
+   "MILLWD",
+   "N.Y.C.",
+   "NORTH",
+   "WEST"
+  ],
+  "first": "2024-01-01 05:00:00+00:00",
+  "last": "2026-12-13 18:00:00+00:00",
+  "new_chunks": 78,
+  "errors": []
+ },
+ "weather": {
+  "ok": true,
+  "cities": [
+   "New York",
+   "Albany"
+  ],
+  "solar_site": [
+   42.9,
+   -74.6
+  ],
+  "issued_utc": "2026-12-13T17:57+00:00",
+  "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+ },
+ "seconds": 2122
+}

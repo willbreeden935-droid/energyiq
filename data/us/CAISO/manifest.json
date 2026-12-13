@@ -1,0 +1,40 @@
+{
+ "market": "CAISO",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "California (CAISO)",
+ "da": {
+  "rows": 155232,
+  "locations": [
+   "DLAP_PGAE-APND",
+   "DLAP_SCE-APND",
+   "DLAP_SDGE-APND",
+   "TH_NP15_GEN-APND",
+   "TH_SP15_GEN-APND",
+   "TH_ZP26_GEN-APND"
+  ],
+  "first": "2024-01-01 08:00:00+00:00",
+  "last": "2026-12-14 07:00:00+00:00",
+  "new_chunks": 78,
+  "errors": []
+ },
+ "rt": {
+  "rows": 155154,
+  "locations": [
+   "DLAP_PGAE-APND",
+   "DLAP_SCE-APND",
+   "DLAP_SDGE-APND",
+   "TH_NP15_GEN-APND",
+   "TH_SP15_GEN-APND",
+   "TH_ZP26_GEN-APND"
+  ],
+  "first": "2024-01-01 08:00:00+00:00",
+  "last": "2026-12-13 18:00:00+00:00",
+  "new_chunks": 78,
+  "errors": []
+ },
+ "weather": {
+  "ok": false,
+  "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=240)"
+ },
+ "seconds": 2539
+}

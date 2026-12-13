@@ -1,0 +1,20 @@
+{
+ "market": "SOUTHWEST",
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "name": "Southwest & Rockies (no wholesale market)",
+ "bas": [
+  "AZPS",
+  "SRP",
+  "TEPC",
+  "PNM",
+  "EPE",
+  "NEVP",
+  "PACE",
+  "PSCO",
+  "WACM"
+ ],
+ "weather": {
+  "ok": false,
+  "error": "HTTPSConnectionPool(host='previous-runs-api.open-meteo.com', port=443): Read timed out. (read timeout=180)"
+ }
+}
