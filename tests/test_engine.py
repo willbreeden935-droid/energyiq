@@ -1,4 +1,4 @@
-import numpy as np, pandas as pd
+import numpy as np
 from engine.risk import cvar
 from engine.ppa import vppa_settlement
 from engine.carbon import scope2

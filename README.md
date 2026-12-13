@@ -1,41 +1,32 @@
 # EnergyIQ
 
-An explainable electricity procurement advisor. It models how wholesale market moves reach a specific company's bill
-(through its sites, load shape and contracts), compares procurement strategies on expected cost and tail risk (CVaR),
-analyses virtual PPAs, estimates Scope 2 emissions and replays market events as company-specific alerts.
+Electricity procurement intelligence for Texas businesses. EnergyIQ reads ERCOT wholesale prices, forecasts the next day with honest error bars, explains price moves, and tests fixed, index, solar VPPA, battery and demand-response options against a company's own load, in plain English.
 
-**Live website:** https://willbreeden935-droid.github.io/energyiq/ — installable as an app (Chrome/Edge: install icon in the address bar; iPhone: Share → Add to Home Screen).
+**Website:** https://willbreeden935-droid.github.io/energyiq/ (installable as an app). The ERCOT version is on the `dev` branch until approved; the live site still shows the earlier Victoria prototype, now kept at `docs/research-victoria/`.
 
-## What works today (functional core)
-| Module | Status |
+## Status (2026-12-13)
+| Area | Status |
 |---|---|
-| Data pipeline (AEMO VIC1 daily price/demand + BOM weather; OWID/Ember grid carbon, 200+ countries) | ✅ validated schema |
-| Day-ahead forecasting (gradient boosting + 5 baselines, conformal 80% intervals, spike classifier) | ✅ walk-forward tested |
-| Monthly-horizon reference forecasts | ✅ |
-| Company digital twin (sites, load shape, fixed/index/VPPA, missing-term flags) | ✅ |
-| Optimiser (hedge %, PPA %, certificates; mean + λ·CVaR95; renewable target; budget check) | ✅ |
-| VPPA engine (settlement, capture price, negative-price clause, break-even strike) | ✅ |
-| Scope 2 (location/market-based, no double counting) | ✅ |
-| Market monitor (spikes, negative prices, heat, demand records, de-duplicated) | ✅ historical replay |
-| Historical savings lab (quarterly decisions, no look-ahead) | ✅ |
-| AI advisor (Claude, opt-in, summary numbers only) | ✅ in website |
-| Live ISO/EIA/ENTSO-E feeds, hourly data, tariffs, contract upload | ⏳ see ROADMAP.md |
+| ERCOT prices (DA + RT, 9 locations, Jan 2024 →), load, load forecast, fuel mix, weather forecasts as issued | **Functional**: refreshed by a free daily GitHub Actions job (recent, not real-time) |
+| Day-ahead forecast (hub average) with 80% range and spike probability; next-hour RT model | **Functional**, walk-forward tested (MODEL_CARD.md) |
+| Week-ahead forecast | **Partial**: baselines only |
+| Price movement attribution | **Functional** (model associations, not causes) |
+| Load analysis (facility types or meter CSV) | **Functional**; facility profiles are **simulated** |
+| Procurement optimizer (fixed/index/VPPA/RECs, CVaR) | **Functional**; fixed quotes illustrative unless entered |
+| PPA analyzer | **Functional** as historical replay; no forward curves |
+| Battery / demand response | **Functional** (perfect-foresight upper bound); 4CP **not implemented** |
+| Carbon (location, market, hourly, annual, avoided) | **Functional** with annual eGRID factors; hourly factors **not implemented** |
+| Alerts (spend, expiry, spike in flexible hours, PPA quote) | **Functional**; renewable-forecast revisions **blocked** (data not ingested) |
+| PJM / MISO / CAISO | **Not implemented** (planned via gridstatus) |
+| Server API, AI explainer | **Not implemented** (needs a server for keys) |
 
-## Install and run (MacBook or any machine with Python 3.10+)
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install pandas numpy scikit-learn pytest
-python run_all.py          # ~30 s: forecasts, backtests, events → data/processed/
-python -m pytest -q tests  # 5 tests
-cd docs && python -m http.server 8000   # open http://localhost:8000
-```
-To rebuild `site/data.json` after changing data, run `python scripts/build_site_data.py`.
+## Layout
+`ingest/` ERCOT + weather ingest · `engine/ercot/` models and procurement engines · `docs/` website (`js/engine.js` browser engine, `js/app.js` UI, `data/ercot/` built JSON) · `tests/` pytest + Playwright smoke · `engine/` (top level) and `docs/research-victoria/` Victoria research case.
 
-## Deploy
-The site in `docs/` is fully static and served by GitHub Pages (Settings → Pages → branch `main`, folder `/docs`).
-It is a Progressive Web App (manifest + offline service worker), so it installs as an app today and can be wrapped
-for app stores later (e.g. Capacitor or PWABuilder) or as a desktop app (Tauri/Electron) without rewriting it.
-The AI-advisor box only appears when the page runs inside Claude; elsewhere it is hidden.
+## Run locally
+See DEPLOYMENT.md. Short version: `python -m pytest -q` then `cd docs && python -m http.server 8000`.
 
 ## Docs
-CLAUDE.md · ROADMAP.md · DATA_SOURCES.md · METHODOLOGY.md · VALIDATION_REPORT.md · COMPETITIVE_ANALYSIS.md · MASTER_PROJECT_MEMO.md
+AUDIT · ROADMAP · COMPETITIVE_ANALYSIS · DATA_CATALOG · MODEL_CARD · API_SETUP (+ `.env.example`) · RESEARCH_METHODOLOGY · CHANGELOG · TEST_RESULTS · DEPLOYMENT. Earlier Victoria docs: METHODOLOGY, VALIDATION_REPORT, DATA_SOURCES.
+
+Decision support only. EnergyIQ never trades, signs contracts or sends data anywhere.

@@ -1,17 +1,28 @@
-# Roadmap (prioritised backlog)
+# EnergyIQ roadmap (updated 2026-12-13)
 
-**P0 — data**
-1. Live adapters: EIA v2 (US), Grid Status / ISO (ERCOT, PJM, CAISO first), ENTSO-E (DE, ES, FR, NL), AEMO NEMWEB 5-minute.
-2. Hourly price/load; residual-mix and hourly carbon (Electricity Maps / WattTime / eGRID / Cambium).
-3. Retail tariff engine (OpenEI URDB) with demand charges and time-of-use.
+Primary market is now **ERCOT (Texas)**. The Victoria, Australia build is kept as a frozen research case at `docs/research-victoria/`.
 
-**P1 — product**
-4. Contract upload with AI extraction + mandatory human verification of material terms; local/private processing option.
-5. Battery and onsite-solar dispatch (LP via HiGHS/CVXPY), demand response, load shifting.
-6. Multi-market portfolio with basis risk between generator hub and load zone.
-7. Accounts, organisation access control, retention settings; PostgreSQL/DuckDB backend, FastAPI, scheduled jobs (Prefect).
+## Done in this phase (dev branch)
+- Free, scheduled ERCOT pipeline (GitHub Actions + gridstatus): day-ahead and real-time prices at 9 hubs/zones from Jan 2024, system load, ERCOT load forecast, fuel mix, Open-Meteo forecasts *as issued*, ERA5 irradiance.
+- Day-ahead price forecast (HB_HUBAVG) with conformal 80% intervals and spike probability; next-hour real-time model; week-ahead baselines.
+- Counterfactual attribution by input group (weather, recent prices, load, calendar) with an "unexplained" residual.
+- Browser engines: synthetic or CSV load, CVaR strategy search, VPPA replay, battery dynamic programme, demand response, Scope 2.
+- 11-section site, Okabe–Ito palette with line styles and hatching, CSV export, print-to-PDF, PWA.
 
-**P2 — research**
-8. SHAP explanations; probabilistic models (quantile LightGBM, NGBoost); fuel-price and weather-forecast inputs.
-9. Backtests across multiple markets and price regimes, with real historical fixed-price quotes where obtainable.
-10. Customer discovery: 15–20 interviews; pilot with one or two firms on authorised data.
+## Next (in order)
+| # | Item | Why | Effort | Cost |
+|---|---|---|---|---|
+| 1 | Merge dev → main after Will's review, so the daily schedule runs | Cron only runs on the default branch | minutes | $0 |
+| 2 | Natural gas price feature (EIA Henry Hub / Houston Ship Channel daily) | Biggest missing driver; needs free EIA key | 1 day | $0 |
+| 3 | ERCOT wind/solar forecasts (STWPF/STPPF) + outage capacity | Renewable-revision alert, better spike recall | 2 days | $0 |
+| 4 | Week-ahead and next-24h model using Open-Meteo forecast archive | Section F asks for 7-day horizon | 2 days | $0 |
+| 5 | Utility tariff import (OpenEI URDB) for TDU/demand charges | Replace delivery assumptions | 2 days | $0 (free key) |
+| 6 | 4CP transmission-charge model for batteries/DR | Largest C&I flexibility value in ERCOT | 2 days | $0 |
+| 7 | PJM, MISO, CAISO via gridstatus (same schema) | Multi-market | 3–5 days each | $0 (PJM key free) |
+| 8 | Hourly emission factors (ERCOT fuel mix × eGRID fuel rates, or WattTime/Electricity Maps) | Real hourly matching | 2 days | $0 / paid API optional |
+| 9 | Server API (`/api/v1/...`) on a free tier, only if a private key is needed | Keys must never sit in browser JS | 3 days | $0–7/mo |
+| 10 | PPA forward curves / LevelTen price index | Replace replay with market quotes | — | Paid licence; ask Will first |
+
+## Proposed API surface (not built; site is static today)
+`GET /api/v1/markets/{iso}/prices?loc=&start=&end=&market=da|rt` · `GET /api/v1/forecasts/{iso}/{loc}/next-day` ·
+`GET /api/v1/attribution/{iso}/{loc}?day=` · `POST /api/v1/portfolio/optimize` · `POST /api/v1/ppa/evaluate` · `GET /api/v1/data/freshness`

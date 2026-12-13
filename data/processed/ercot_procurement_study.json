@@ -1,0 +1,65 @@
+{
+ "period": [
+  "2025-12-13 00:00:00+00:00",
+  "2026-12-12 23:00:00+00:00"
+ ],
+ "annual_mwh": 20000.0,
+ "fixed_quote_illustrative": 42.90461576395234,
+ "adder": 6.0,
+ "lz_load_weighted_rt": 33.54965069450213,
+ "solar_capture_hb_west": 17.789865607389235,
+ "hb_west_avg": 30.405871289954337,
+ "solar_cf": 0.31278335327085105,
+ "strategies_usd": {
+  "hedge_100": 858092.3152790469,
+  "hedge_0": 790993.0138900427,
+  "hedge_50": 824542.6645845447,
+  "index_plus_vppa30_strike40": 924253.8202457072,
+  "index_plus_vppa30_strike50": 984253.8202457072,
+  "index_plus_vppa30_strike60": 1044253.8202457072
+ },
+ "vppa_mw_for_30pct": 2.1897952678325776,
+ "negative_hub_hours": 1067,
+ "delivery_demand_usd": 346093.76774248545,
+ "battery_1mw2mwh_arbitrage_usd": 27507.9965851702,
+ "cvar_optimisation": {
+  "lambda_0.0": {
+   "hedge": -0.0,
+   "vppa_mw": -0.0,
+   "recs_mwh": 6000.0,
+   "expected": 805850.7414591078,
+   "cvar": 882452.0290567749,
+   "status": "optimal"
+  },
+  "lambda_1.0": {
+   "hedge": 1.0,
+   "vppa_mw": -0.0,
+   "recs_mwh": 6000.0,
+   "expected": 876092.315279047,
+   "cvar": 876092.3152790465,
+   "status": "optimal"
+  },
+  "lambda_3.0": {
+   "hedge": 1.0,
+   "vppa_mw": -0.0,
+   "recs_mwh": 6000.0,
+   "expected": 876092.315279047,
+   "cvar": 876092.3152790465,
+   "status": "optimal"
+  }
+ },
+ "scope2_index_only": {
+  "location_t": 6682.330741805845,
+  "market_t": 6682.330741805845,
+  "hourly_match": 0.0,
+  "annual_match": 0.0,
+  "avoided_t_proxy": 0.0
+ },
+ "scope2_vppa30": {
+  "location_t": 6682.330741805845,
+  "market_t": 4677.631519264091,
+  "hourly_match": 0.2987779398462953,
+  "annual_match": 0.3,
+  "avoided_t_proxy": 3395.142927125763
+ }
+}
