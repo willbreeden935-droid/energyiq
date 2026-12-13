@@ -14,4 +14,4 @@ jobs:
         with: { node-version: "20" }
       - run: pip install pytest ruff "pandas==2.3.3" "numpy==2.3.*" "scikit-learn==1.10.*" "pvlib==0.16.*" "cvxpy==1.9.*" highspy statsmodels
       - run: ruff check engine/ercot ingest tests --select E9,F63,F7,F82,F401
-      - run: pytest -q
+      - run: python -m pytest -q
