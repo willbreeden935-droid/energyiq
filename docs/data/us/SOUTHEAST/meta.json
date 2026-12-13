@@ -35,7 +35,7 @@
   "LGEE": "LG&E and KU (Kentucky)"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 25867,
+ "n": 25869,
  "retrieved_utc": "2026-12-13T17:57+00:00",
  "manifest": {
   "weather": {
@@ -53,5 +53,5 @@
   }
  },
  "last_price_utc": null,
- "built_utc": "2026-12-13T18:53+00:00"
+ "built_utc": "2026-12-13T20:43+00:00"
 }
