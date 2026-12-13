@@ -1,6 +1,15 @@
 # Changelog
 
-## [Unreleased] dev branch, 2026-12-13 — ERCOT phase
+## [Unreleased] dev branch, 2026-12-13 — nationwide
+### Added
+- Market selector covering ERCOT, CAISO, MISO, PJM, NYISO, ISO-NE, SPP and the non-market Southeast, Northwest and Southwest.
+- `ingest/ingest_us.py` + `.github/workflows/ingest-us.yml`: daily, incremental ISO price ingest with backfill to 2024, EIA-930 demand/mix, regional weather.
+- `engine/us/build.py`: per-market browser bundles, baseline next-day forecasts with backtested errors, hourly CO2 intensity from EIA-930.
+- Hourly location-based carbon for every non-ERCOT market and region.
+### Changed
+- Engine time zones are per market (US DST rules). Sample facilities renamed generically.
+
+## 2026-12-13 — ERCOT phase (live)
 ### Added
 - ERCOT ingest (`ingest/ingest_ercot.py`) and daily GitHub Actions workflow that also rebuilds browser data; weekly backtest on Sundays.
 - `engine/ercot/`: data loading/validation, day-ahead and next-hour forecasts with conformal intervals and spike classifier, group attribution, pvlib solar profile, procurement/CVaR/VPPA/battery/Scope 2 engines, procurement study.

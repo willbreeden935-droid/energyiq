@@ -29,7 +29,7 @@ const cF = c => c * 9 / 5 + 32;
 const KEY = 'eiq-ercot-v1';
 const SAMPLE = {
   zone: 'LZ_HOUSTON', area: 'choice',
-  facs: [{ n: 'Houston office campus (sample)', t: 'office', mwh: 6000 }, { n: 'Pasadena cold storage (sample)', t: 'industrial', mwh: 14000 }],
+  facs: [{ n: 'Office campus (sample)', t: 'office', mwh: 6000 }, { n: 'Cold storage plant (sample)', t: 'industrial', mwh: 14000 }],
   csv: null, csvName: '', fix: '', exp: '', hedge: 50, add: 6, tdu: 0, dem: 8, bud: '', risk: 1, ren: 30, rec: 3,
   ppa: { strike: 45, share: 30, hub: 'HB_WEST', term: 12, disc: 8, esc: 0, neg: true, rec: true },
   bat: { mw: 1, mwh: 2, rte: 88, deg: 10 }, dr: { mw: 0.5, h: 3 },
@@ -43,7 +43,8 @@ for (const k in SAMPLE) if (S[k] == null && k !== 'csv') S[k] = structuredClone(
 const UNDO = [];
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
 function change(fn) { UNDO.push(JSON.stringify(S)); if (UNDO.length > 40) UNDO.shift(); fn(); stashMarket(); save(); MEMO.clear(); render(); }
-const isSample = () => !S.csv && JSON.stringify(S.facs) === JSON.stringify(SAMPLE.facs);
+const OLD_SAMPLE = '[{"n":"Houston office campus (sample)","t":"office","mwh":6000},{"n":"Pasadena cold storage (sample)","t":"industrial","mwh":14000}]';
+const isSample = () => !S.csv && (JSON.stringify(S.facs) === JSON.stringify(SAMPLE.facs) || JSON.stringify(S.facs) === OLD_SAMPLE);
 
 // ---------------- data ----------------
 let C, F, LV, N, T0, cal, lastRT, lastDA, W;
@@ -389,6 +390,7 @@ function bindInputs() {
 }
 function fillSel(el, codes, labels) { const v = codes.map(c => `<option value="${esc(c)}">${esc(labels[c] || c)}</option>`).join(''); if (el.innerHTML !== v) el.innerHTML = v; }
 function renderLoad() {
+  document.querySelector('label[for=cZone]').textContent = !MK.has_prices ? 'Region' : MK.id === 'ERCOT' ? 'ERCOT load zone' : 'Price zone or hub where you buy';
   fillSel($('cZone'), MK.zones && MK.zones.length ? MK.zones : ['none'], MK.zones && MK.zones.length ? (MK.zoneLabels || {}) : { none: 'Whole region (no price zones)' });
   $('cArea').options[0].textContent = MK.id === 'ERCOT' ? 'Retail choice area (can pick a supplier)' : 'Can choose a competitive supplier';
   $('cArea').options[1].textContent = MK.id === 'ERCOT' ? 'Municipal or co-op utility (Austin Energy, CPS, etc.)' : 'Utility-only supply (no supplier choice)';

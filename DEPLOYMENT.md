@@ -5,6 +5,7 @@
 - `dev` holds the ERCOT rebuild; Pages serves `main` only. Merge dev → main to publish (owner approval required).
 - Data refresh: `.github/workflows/ingest-ercot.yml` runs daily at 20:17 UTC (after ERCOT publishes next-day DAM prices), commits `data/ercot` and `docs/data/ercot`. Scheduled runs only fire from the default branch, so the schedule starts after the merge. Manual run: *Actions → Ingest ERCOT → Run workflow*.
 - Repo growth: each daily commit adds roughly 3–7 MB of compressed data (on the order of 1–2 GB/year). If that becomes a problem, switch Pages to "GitHub Actions" deployment and publish data as a build artifact instead of committing it.
+- Nationwide data: `.github/workflows/ingest-us.yml` runs daily at 20:47 UTC, one job per market (CAISO, MISO, PJM, NYISO, ISONE, SPP, EIA930) with a 50-minute fetch budget each, then builds `docs/data/us` and `docs/data/markets.json`. PJM prices need the `PJM_API_KEY` secret. Adds roughly another 5–15 MB per day.
 - CI: `.github/workflows/ci.yml` runs pytest and ruff on pushes to main/dev.
 
 ## Local development
