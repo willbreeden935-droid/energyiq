@@ -94,7 +94,7 @@ async function loadMarket(id) {
   for (const l in P) { const r = P[l].rt, d = P[l].da, o = new Float64Array(N); let prev = null; for (let i = 0; i < N; i++) { const v = r[i] != null ? r[i] : (d[i] != null && i > lastRT ? d[i] : prev); o[i] = v == null ? (d[i] || 0) : v; if (r[i] != null) prev = r[i]; } RTF[l] = o; }
   W = new Int32Array(8760); for (let j = 0; j < 8760; j++) W[j] = Math.max(0, lastRT - 8759 + j);
   const per = (S.per || {})[id] || {}; const zones = MK.zones || [], hubs = MK.hubs || [];
-  S.zone = zones.includes(per.zone) ? per.zone : (zones.includes(S.zone) ? S.zone : zones[0] || null);
+  S.zone = zones.includes(per.zone) ? per.zone : (zones.includes(S.zone) ? S.zone : (zones.includes(MK.ref) ? MK.ref : zones[0]) || null);
   S.ppa.hub = hubs.includes(per.hub) ? per.hub : (hubs[0] || null);
   S.lvLoc = MK.locs[per.lvLoc] ? per.lvLoc : MK.ref; S.watch = (per.watch || [MK.ref, S.zone]).filter((l, k, a) => l && MK.locs[l] && a.indexOf(l) === k);
   save(); MEMO.clear(); $('mkSel').value = id; $('lvMarket').value = id; if (lo) lo.hidden = true;
@@ -198,10 +198,10 @@ function renderExec() {
   const qa = [
     ['What changed', `Day-ahead power in the ${esc(LOCS[z])} averaged <b>$${fmt(mean(last7), 1)}/MWh</b> over the last 7 days, <b>${ch >= 0 ? 'up' : 'down'} ${pct(Math.abs(ch))}</b> on the 4 weeks before.`, 'obs'],
     at ? ['Why', `Tomorrow's hub forecast is <b>${pm(at.pred_mean - at.typical_pred_mean)}</b> vs a typical recent day. Biggest push: <b>${esc(grp[0][0].toLowerCase())}</b> (${pm(grp[0][1])}). This is a model association, not a proven cause.`, 'mod'] : ['Why', `There is no explanation model for ${esc(MK.name)} yet. See <a href="#why">recent spikes</a> with the weather and demand at the time.`, 'obs'],
-    ['What is predicted', `${esc(fmtMs(tm(nd.i0 ?? 0), { dow: true, dateOnly: true }))}: ${nd.baseline ? 'a simple baseline (28-day same-hour median) puts ' + esc(LOCS[MK.ref]) + ' at' : 'hub average'} about <b>$${fmt(mean(nd.p50), 0)}</b> (80% range $${fmt(mean(nd.p10), 0)}–$${fmt(mean(nd.p90), 0)}). Priciest hour ${String(nd.hours[peakH]).padStart(2, '0')}:00. Spike chance peaks at <b>${pct(maxSp)}</b>.`, 'fc'],
+    ['What is predicted', `${esc(fmtMs(tm(nd.i0 ?? 0), { dow: true, dateOnly: true }))}: ${nd.baseline ? 'a simple baseline (' + bName() + ') puts ' + esc(LOCS[MK.ref]) + ' at' : 'hub average'} about <b>$${fmt(mean(nd.p50), 0)}</b> (80% range $${fmt(mean(nd.p10), 0)}–$${fmt(mean(nd.p90), 0)}). Priciest hour ${String(nd.hours[peakH]).padStart(2, '0')}:00. Spike chance peaks at <b>${pct(maxSp)}</b>.`, 'fc'],
     ['What to do', `${S.area === 'noie' ? 'Your utility sets your energy rate, so the choice is about VPPAs and RECs. ' : ''}Under your risk setting the cheapest mix is <b>${esc(stratLabel(best))}</b>.${al.length ? ` ${al.length} alert${al.length > 1 ? 's' : ''} need a look: <a href="#alerts">see alerts</a>.` : ''}`, 'mod', 'act'],
     ['Impact', `Versus your current mix (${esc(stratLabel(cur))}): average year <b>${sgn(best.mean - cur.mean)}</b>, bad year <b>${sgn(best.cvar - cur.cvar)}</b>. ${fx.real ? '' : 'Uses an illustrative fixed quote; <a href="#load">enter a real one</a>.'}`, 'mod'],
-    !m.gbm ? ['How reliable', `Baseline only: its typical error was $${fmt(m.base_profile.mae, 1)}/MWh over the last year (same hour yesterday: $${fmt(m.base_d1.mae, 1)}). A trained model like the Texas one is planned. Scenarios use ${fmt(Math.floor((lastRT + 1) / 24 / 365 * 10) / 10, 1)} years of history.`, 'mod'] : ['How reliable', `Next-day forecast error is <b>${pct(imp)}</b> lower than the best simple rule, tested on ${fmt(m.n_hours)} unseen hours. The 80% range held ${pct(m.interval.cqr_coverage)} of the time. The scenarios cover ${fmt(Math.floor((lastRT + 1) / 24 / 365 * 10) / 10, 1)} years and miss a Winter Storm Uri-scale event.`, 'mod']
+    !m.gbm ? ['How reliable', `Baseline only (${bName()}, the better of the simple rules): its typical error was $${fmt(m[bKey()].mae, 1)}/MWh over the last year. A trained model like the Texas one is planned. Scenarios use ${fmt(Math.floor((lastRT + 1) / 24 / 365 * 10) / 10, 1)} years of history.`, 'mod'] : ['How reliable', `Next-day forecast error is <b>${pct(imp)}</b> lower than the best simple rule, tested on ${fmt(m.n_hours)} unseen hours. The 80% range held ${pct(m.interval.cqr_coverage)} of the time. The scenarios cover ${fmt(Math.floor((lastRT + 1) / 24 / 365 * 10) / 10, 1)} years and miss a Winter Storm Uri-scale event.`, 'mod']
   ];
   $('exAns').innerHTML = qa.map(q => `<div class="q ${q[3] || ''}"><div class="k">${q[0]} <span class="badge b-${q[2]}">${{ obs: 'Observed', mod: 'Modelled', fc: 'Forecast' }[q[2]]}</span></div><div class="a">${q[1]}</div></div>`).join('');
   // chart: hub daily DA, RT, + tomorrow forecast
@@ -217,10 +217,12 @@ function renderExec() {
 
 // ---------------- 2 live ----------------
 function renderLive() {
+  const short = MK.name.replace(/ \(no wholesale market\)/, '');
+  $('lvTitle').innerHTML = MK.has_prices ? `${esc(short)} <em>prices</em>, load and fuel mix` : `${esc(short)} <em>demand</em> and fuel mix`;
   $('lvMarket').value = MK.id; const sel = $('lvLoc'); if (!sel.options.length) { sel.innerHTML = Object.entries(LOCS).map(([k, v]) => `<option value="${k}">${esc(v)} (${k})</option>`).join(''); }
   sel.value = S.lvLoc; $('lvH').value = S.lvH;
   $('lvK').hidden = $('lvChart').parentElement.hidden = sel.parentElement.hidden = $('lvH').parentElement.hidden = $('lvCsv').hidden = !MK.has_prices;
-  $('lvNote').innerHTML = MK.has_prices ? `<b>Recent, not real-time.</b> Hourly prices published by ${esc(MK.name)}. Times are local (${esc(MK.tz.names.join('/'))}). Day-ahead prices for tomorrow are known today; real-time prices arrive after each hour.` : `<b>No wholesale spot market here.</b> In ${esc(MK.name.replace(' (no wholesale market)', ''))}, vertically integrated utilities set regulated rates, so there are no public hourly prices. Below: hourly demand and generation mix reported to the EIA by ${esc(Object.values(MK.bas || {}).slice(0, 4).join(', '))} and others.`;
+  $('lvNote').innerHTML = pxPending() ? `<b>Prices pending.</b> ` + PENDING_MSG(MK.name) : MK.has_prices ? `<b>Recent, not real-time.</b> Hourly prices published by ${esc(MK.name)}. Times are local (${esc(MK.tz.names.join('/'))}). Day-ahead prices for tomorrow are known today; real-time prices arrive after each hour.` : `<b>No wholesale spot market here.</b> In ${esc(MK.name.replace(' (no wholesale market)', ''))}, vertically integrated utilities set regulated rates, so there are no public hourly prices. Below: hourly demand and generation mix reported to the EIA by ${esc(Object.values(MK.bas || {}).slice(0, 4).join(', '))} and others.`;
   if (MK.has_prices) {
   const loc = S.lvLoc, H = +S.lvH, p = P[loc]; let x, xs, da, rt, ii;
   const end = H >= 8760 ? lastRT : lastDA, i0 = end - H + 1;
@@ -244,7 +246,7 @@ function renderLive() {
     lt.data.forEach(r => { const k = Math.floor((parseT(r[1]) - tm(h0)) / 3600e3); if (k >= 0 && k < 48) { act[k] = (act[k] || 0) + r[3]; cnt[k]++; } }); for (let k = 0; k < 48; k++) if (cnt[k]) act[k] = act[k] / cnt[k] / 1000;
     const ci = lf.columns.indexOf('System Total'); lf.data.forEach(r => { const k = Math.round((parseT(r[1]) - tm(h0)) / 3600e3); if (k >= 0 && k < 48) fc[k] = r[ci] / 1000; });
     const xl = [...Array(48).keys()].map(k => hourLab(h0 + k));
-    chart($('lvLoad'), { x: xl, xs: [...Array(48).keys()].map(k => shortH(h0 + k)), series: [{ y: act, c: 'var(--c1)', name: 'Actual' }, { y: fc, c: 'var(--c2f)', dash: 'dash', name: 'ERCOT forecast' }], tf: v => fmt(v, 1) + ' GW', ylab: 'GW' });
+    chart($('lvLoad'), { x: xl, xs: [...Array(48).keys()].map(k => shortH(h0 + k)), series: [{ y: act, c: 'var(--c1)', name: 'Actual' }, { y: fc, c: 'var(--c2f)', dash: 'dash', name: 'ERCOT forecast' }], tf: v => fmt(v, Math.abs(v) >= 10 ? 0 : 1) + ' GW', ylab: 'GW' });
     $('lvLoadSrc').innerHTML = `Solid: actual (5-minute data averaged to hours). Dashed: ERCOT's 7-day load forecast published ${esc(fmtMs(parseT(LV.steps.load_recent_and_forecast?.forecast_publish)))}. <a href="${esc(LV.steps.load_recent_and_forecast?.source ? 'https://www.ercot.com/gridmktinfo/dashboards' : '#')}" target="_blank" rel="noopener">ERCOT</a>`; }
   const fm = LV.fuel_mix_today; if (fm) { const r = fm.data[fm.data.length - 1]; const items = fm.columns.slice(1).map((c, k) => [c, r[k + 1]]).sort((a, b) => b[1] - a[1]); const tot = sum(items.filter(a => a[1] > 0).map(a => a[1]));
     $('lvMix').innerHTML = items.map(([c, v]) => `<div class="b"><span class="k">${esc(c)}${v < 0 ? ' (charging)' : ''}</span><span class="t"><span class="f ${c === 'Wind' || c === 'Solar' ? 'hi' : ''}" style="width:${Math.max(0, v) / tot * 100}%"></span></span><span class="v">${fmt(v / 1000, 1)} GW · ${v > 0 ? pct(v / tot) : '–'}</span></div>`).join('');
@@ -260,7 +262,7 @@ function renderLive() {
 function renderLiveUS() {
   const lv = MK.live || {}; const d = lv.demand;
   document.querySelector('#v-live .cols .panel h3').innerHTML = 'Hourly demand, last 8 days, and the operator\'s day-ahead forecast <span class="badge b-obs">Observed</span> <span class="badge b-fc">Operator forecast</span>';
-  if (d) { const ii = d.t.map(t => idxOf(parseT(t))); chart($('lvLoad'), { x: ii.map(hourLab), xs: ii.map(shortH), series: [{ y: d.mw.map(v => v == null ? null : v / 1000), c: 'var(--c1)', name: 'Actual' }, { y: d.fc_mw.map(v => v == null ? null : v / 1000), c: 'var(--c2f)', dash: 'dash', name: 'Forecast' }], tf: v => fmt(v, 1) + ' GW', ylab: 'GW' });
+  if (d) { const ii = d.t.map(t => idxOf(parseT(t))); chart($('lvLoad'), { x: ii.map(hourLab), xs: ii.map(shortH), series: [{ y: d.mw.map(v => v == null ? null : v / 1000), c: 'var(--c1)', name: 'Actual' }, { y: d.fc_mw.map(v => v == null ? null : v / 1000), c: 'var(--c2f)', dash: 'dash', name: 'Forecast' }], tf: v => fmt(v, Math.abs(v) >= 10 ? 0 : 1) + ' GW', ylab: 'GW' });
     $('lvLoadSrc').innerHTML = `Solid: actual demand. Dashed: day-ahead demand forecast. Source: <a href="https://www.eia.gov/electricity/gridmonitor/" target="_blank" rel="noopener">EIA Hourly Electric Grid Monitor (EIA-930)</a>, which lags by about a day. Balancing areas: ${esc(Object.keys(MK.bas || {}).join(', '))}.`; }
   const mx = lv.mix; if (mx) { const items = Object.entries(mx.mw).sort((a, b) => b[1] - a[1]); const tot = sum(items.filter(a => a[1] > 0).map(a => a[1])) || 1;
     $('lvMix').innerHTML = items.map(([c, v]) => `<div class="b"><span class="k">${esc(c)}${v < 0 ? ' (charging)' : ''}</span><span class="t"><span class="f ${c === 'Wind' || c === 'Solar' ? 'hi' : ''}" style="width:${Math.max(0, v) / tot * 100}%"></span></span><span class="v">${fmt(v / 1000, 1)} GW · ${v > 0 ? pct(v / tot) : '–'}</span></div>`).join('');
@@ -304,6 +306,8 @@ function renderWhyEvents() {
 }
 
 // ---------------- 4 forecast ----------------
+const bKey = () => (F && F.next_day && F.next_day.baseline) || 'base_profile';
+const bName = () => bKey() === 'base_d1' ? 'same hour of the latest day' : '28-day same-hour median';
 const MNAME = { base_d1: 'Same hour yesterday', base_d7: 'Same hour last week', base_profile: '28-day median profile', ridge: 'Linear (ridge) regression', gbm: 'EnergyIQ gradient boosting' };
 function renderForecast() {
   $('fcSpike').hidden = $('fcSpike').previousElementSibling.hidden = !MK.model;
@@ -340,13 +344,13 @@ function renderForecast() {
 
 function renderForecastBaseline() {
   const nd = nextDay(), m = F.metrics, ref = MK.ref, h = P[ref];
-  $('fcSrc').innerHTML = `<b>No trained model for ${esc(MK.name)} yet.</b> This page shows a simple baseline at ${esc(LOCS[ref])}: the median of the same hour over the last 28 days, with the 10th–90th percentile of that rule's past errors as its range. The trained model (as used for Texas) is on the roadmap.`;
+  $('fcSrc').innerHTML = `<b>No trained model for ${esc(MK.name)} yet.</b> This page shows a simple baseline at ${esc(LOCS[ref])}: the ${bName()}, chosen because it had the lower error over the last year, with the 10th–90th percentile of that rule's past errors as its range. The trained model (as used for Texas) is on the roadmap.`;
   const pk = nd.p50.indexOf(Math.max(...nd.p50));
   kpis($('fcK'), [{ v: '$' + fmt(mean(nd.p50), 1), l: 'baseline average, ' + esc(dayLab(nd.day)) }, { v: '$' + fmt(mean(nd.p10), 0) + '–' + fmt(mean(nd.p90), 0), l: 'typical error range of the rule' }, { v: pad2(nd.hours[pk]) + ':00', l: 'priciest hour, about $' + fmt(nd.p50[pk], 0) }, { v: pct(nd.base_rate_spike || 0, 1), l: 'share of hours above $100 in the last year (base rate)' }]);
   const x = nd.hours.map(hh => pad2(hh) + ':00');
   $('fcNextT').innerHTML = `${esc(fmtMs(tm(nd.i0), { dow: true, dateOnly: true, year: true }))}, hourly, local time <span class="badge b-asm">Baseline</span>`;
   chart($('fcNext'), { x, series: [{ y: nd.p50, c: 'var(--c1)', name: 'Baseline' }], band: { lo: nd.p10, hi: nd.p90 }, ylab: '$/MWh' });
-  legend($('fcLeg'), [{ kind: 'line', c: 'var(--c1)', name: 'Baseline: 28-day same-hour median (solid)' }, { kind: 's-band', name: 'Typical error range (shaded)' }]);
+  legend($('fcLeg'), [{ kind: 'line', c: 'var(--c1)', name: 'Baseline: ' + bName() + ' (solid)' }, { kind: 's-band', name: 'Typical error range (shaded)' }]);
   $('fcWin').value = S.fcWin; const days = S.fcWin === '14' ? 14 : 120; const i1 = lastDA, i0 = i1 - days * 24 + 1;
   const act = [], d1 = [], pr = []; for (let i = i0; i <= i1; i++) { act.push(h.da[i]); d1.push(h.da[i - 24]); const v = []; for (let k = 1; k <= 28; k++) { const y = h.da[i - 24 * k]; if (y != null) v.push(y); } v.sort((a, b) => a - b); pr.push(v.length ? v[Math.floor(v.length / 2)] : null); }
   if (days === 14) { const ii = act.map((_, k) => i0 + k); chart($('fcBt'), { x: ii.map(hourLab), xs: ii.map(shortH), cap: true, series: [{ y: act, c: 'var(--ink)', name: 'Actual' }, { y: pr, c: 'var(--c1)', dash: 'dash', name: '28-day median' }, { y: d1, c: 'var(--c2f)', dash: 'dot', name: 'Same hour yesterday' }], ylab: '$/MWh, hourly' }); }
@@ -525,7 +529,7 @@ function evalAlerts() {
   return memo('alerts', () => {
     if (!MK.has_prices) { const days = S.exp ? Math.round((Date.parse(S.exp) - tm(lastRT)) / 864e5) : null;
       return [{ key: 'expiry', on: days != null && days <= S.al.exp, title: 'Contract or tariff review date', ev: days == null ? 'No date entered.' : `Your contract or tariff review is in ${days} days (${S.exp}).`, imp: '', unc: '', todo: 'Ask your utility about tariff options, green tariffs and any large-customer programs.' },
-        { key: 'prices', on: false, off: true, title: 'Price alerts', ev: `Not available: ${MK.name} has no wholesale spot market, so there are no public hourly prices to watch.`, imp: '', unc: '', todo: '' }]; }
+        { key: 'prices', on: false, off: true, title: 'Price alerts', ev: pxPending() ? `Not available yet: ${MK.name} prices need a free data key that has not been added.` : `Not available: ${MK.name} has no wholesale spot market, so there are no public hourly prices to watch.`, imp: '', unc: '', todo: '' }]; }
     const out = [], a = S.al, L = loadFull().L, z = RTF[S.zone], expo = S.area === 'noie' ? 0 : 1 - S.hedge / 100;
     const win = (i0, i1) => { let c = 0; for (let i = i0; i <= i1; i++) c += L[i] * (z[i] + (+S.add || 0)); return c; };
     const now = win(lastRT - 719, lastRT), ly = win(lastRT - 719 - 8760, lastRT - 8760); const chg = now / ly - 1;
@@ -596,8 +600,11 @@ function render() {
   try { (!MK.has_prices && v === 'exec' ? renderExecNoMkt : VIEWS[v])(); } catch (e) { console.error(e); const s = $('v-' + v); const p = document.createElement('div'); p.className = 'note'; p.textContent = 'Something went wrong drawing this section: ' + e.message; s.prepend(p); }
 }
 const sec0 = v => v;
+const pxPending = () => !!(MK && MK.meta && MK.meta.manifest && MK.meta.manifest.blocked);
+const PENDING_MSG = n => `${esc(n)} runs a wholesale market, but its prices need a free data key from the operator that has not been added yet. Demand, fuel mix and hourly carbon below come from the EIA in the meantime.`;
 const NEEDS_PRICES = ['why', 'forecast', 'optimizer', 'ppa', 'flex'];
 function noMarketMsg(v) {
+  if (pxPending()) return `<h3>${esc(MK.name)} prices are not loaded yet</h3><p>${PENDING_MSG(MK.name)}</p><p>What works now: <a href="#load">load analysis</a>, <a href="#carbon">hourly carbon</a> and <a href="#live">demand and fuel mix</a>.</p>`;
   const region = esc(MK.name.replace(' (no wholesale market)', ''));
   const what = { why: 'explain hourly price moves', forecast: 'forecast hourly prices', optimizer: 'compare fixed and market-priced supply', ppa: 'replay a PPA against local hub prices', flex: 'value batteries and demand response against hourly prices' }[v];
   return `<h3>No wholesale spot market in ${region}</h3><p>Here, utilities such as ${esc(Object.values(MK.bas || {}).slice(0, 3).join(', '))} own generation and sell power at regulated rates, so there are no public hourly prices to ${what} with. Large buyers usually work with their utility's tariffs, green tariffs or special contracts, or sign a virtual PPA in a nearby market.</p><p>What still works here: <a href="#load">load analysis</a>, <a href="#carbon">hourly carbon</a> from the real generation mix, and <a href="#live">demand and fuel mix</a>. To study a virtual PPA, switch the market selector to a nearby market such as ${{ SOUTHEAST: 'PJM, MISO or ERCOT', NORTHWEST: 'California (CAISO)', SOUTHWEST: 'California (CAISO) or SPP' }[MK.id] || 'a neighbouring ISO'}.</p>`;
@@ -607,12 +614,12 @@ function renderExecNoMkt() {
   const c7 = co2 ? mean(Array.from({ length: 168 }, (_, k) => co2[lastRT - k]).filter(v => v != null)) : null;
   $('exSrc').innerHTML = `Region: <b>${esc(MK.name)}</b> · demand to ${esc(fmtMs(tm(lastRT)))} · ${isSample() ? '<span class="badge b-syn">Sample company</span>' : '<span class="badge b-asm">Your inputs</span>'}`;
   const qa = [['What changed', `Grid demand averaged <b>${fmt(l7, 1)} GW</b> over the last 7 days, ${l7 >= l28 ? 'up' : 'down'} ${pct(Math.abs(l7 / l28 - 1))} on the 4 weeks before.`, 'obs'],
-    ['Prices', `There is no wholesale spot market here, so no hourly price to report. Your bill follows your utility's regulated tariff.`, 'obs'],
+    ['Prices', pxPending() ? PENDING_MSG(MK.name) : `There is no wholesale spot market here, so no hourly price to report. Your bill follows your utility's regulated tariff.`, 'obs'],
     ['Carbon', co2 ? `The grid averaged <b>${fmt(c7)} kg CO2/MWh</b> over the last week (from the real hourly fuel mix). Your use over 12 months: about <b>${fmt(carbonLoc(L))} t CO2</b>.` : 'No hourly fuel-mix data.', 'mod'],
     ['What to do', `Compare your utility's tariff and green-tariff options, and look at <a href="#carbon">which hours are cleanest</a> if you can shift load.`, 'mod', 'act']];
   $('exAns').innerHTML = qa.map(q => `<div class="q ${q[3] || ''}"><div class="k">${q[0]} <span class="badge b-${q[2]}">${{ obs: 'Observed', mod: 'Modelled' }[q[2]]}</span></div><div class="a">${q[1]}</div></div>`).join('');
   document.querySelector('#v-exec .panel h3').innerHTML = 'Daily average grid demand, last 60 days <span class="badge b-obs">Observed</span>';
-  const dd = daily(lg, lastRT - 59 * 24, lastRT); chart($('exChart'), { x: dd.map(r => dayLab(r.key)), series: [{ y: dd.map(r => r.v), c: 'var(--c1)', name: 'Demand' }], tf: v => fmt(v, 1) + ' GW', ylab: 'GW, daily average' });
+  const dd = daily(lg, lastRT - 59 * 24, lastRT); chart($('exChart'), { x: dd.map(r => dayLab(r.key)), series: [{ y: dd.map(r => r.v), c: 'var(--c1)', name: 'Demand' }], tf: v => fmt(v, Math.abs(v) >= 10 ? 0 : 1) + ' GW', ylab: 'GW, daily average' });
   legend($('exLeg'), [{ kind: 'line', c: 'var(--c1)', name: 'Demand (EIA-930)' }]);
   $('exCsv').onclick = () => csv(`${MK.id.toLowerCase()}_demand_daily.csv`, ['date_local', 'demand_gw'], dd.map(r => [r.key, r.v?.toFixed(2)]));
 }

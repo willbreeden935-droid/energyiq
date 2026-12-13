@@ -77,8 +77,13 @@ def build_market(mkt: str, src: Path, out: Path, eia: pd.DataFrame | None, nonma
     bas = cfg.get("bas") or [cfg.get("ba")]
     live = {"retrieved_utc": man.get("retrieved_utc")}
     if eia is not None:
-        e = eia[eia.ba.isin(bas)].groupby("t_utc").sum(numeric_only=True)
-        e = e[e.index >= T0]
+        sub = eia[eia.ba.isin(bas)]
+        # the newest hours fill in BA by BA over a day or so: drop trailing hours reported by fewer BAs than usual lately
+        nrep = sub[sub.demand > 0].groupby("t_utc").ba.nunique()
+        usual = int(nrep.tail(72).mode().max()) if len(nrep) else 0
+        last_ok = nrep[nrep >= usual].index.max() if len(nrep) else None
+        e = sub.groupby("t_utc").sum(numeric_only=True)
+        e = e[(e.index >= T0) & (e.index <= last_ok)] if last_ok is not None else e[e.index >= T0]
         if len(e):
             series["load_gw"] = _arr(e["demand"] / 1000, idx, 2)
             fuels = [f for f in FUEL_LABEL if f in e.columns]
@@ -110,15 +115,21 @@ def build_market(mkt: str, src: Path, out: Path, eia: pd.DataFrame | None, nonma
             ok = test & s.notna() & p.notna(); err = (s[ok] - p[ok])
             return {"mae": float(err.abs().mean()), "rmse": float(np.sqrt((err ** 2).mean()))}
         fc["metrics"] = {"ref": ref, "base_d1": m(d1), "base_d7": m(d7), "base_profile": m(prof), "n_hours": int(test.sum())}
-        resid = (s - prof)[test].dropna()
+        # use whichever baseline had the lower error over the last year
+        use_d1 = fc["metrics"]["base_d1"]["mae"] < fc["metrics"]["base_profile"]["mae"]
+        resid = (s - (d1 if use_d1 else prof))[test].dropna()
         q10, q90 = float(resid.quantile(.1)), float(resid.quantile(.9))
         lastday = s.dropna().index.max()
         nxt = pd.date_range(lastday + pd.Timedelta(hours=1), periods=24, freq="h")
-        pp = pd.concat([s.reindex(nxt - pd.Timedelta(hours=24 * k)).reset_index(drop=True) for k in range(1, 29)], axis=1).median(axis=1)
+        if use_d1:
+            pp = s.reindex(nxt - pd.Timedelta(hours=24)).reset_index(drop=True)
+        else:
+            pp = pd.concat([s.reindex(nxt - pd.Timedelta(hours=24 * k)).reset_index(drop=True) for k in range(1, 29)], axis=1).median(axis=1)
         spike = float((s[test] > 100).mean())
         fc["next_day"] = {"t0_utc": nxt[0].strftime("%Y-%m-%dT%H:%MZ"), "p50": [round(float(x), 2) for x in pp], "p10": [round(float(x + q10), 2) for x in pp],
                           "p90": [round(float(x + q90), 2) for x in pp], "base_rate_spike": round(spike, 4),
-                          "note": "28-day median of the same hour, with the 10th-90th percentile of its past errors. Not a trained model."}
+                          "baseline": "base_d1" if use_d1 else "base_profile",
+                          "note": ("Same hour of the latest day" if use_d1 else "28-day median of the same hour") + ", the baseline with the lower error over the last year, with the 10th-90th percentile of its past errors. Not a trained model."}
     hubs = [l for l in P if SPEC[mkt]["hub"](l)] if has_prices else []
     zones = [l for l in P if SPEC[mkt]["zone"](l)] if has_prices else []
     std, dst, names = TZ[tzname]

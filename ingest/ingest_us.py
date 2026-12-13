@@ -23,7 +23,7 @@ CHUNK_DAYS = {"CAISO": 14, "MISO": 7, "PJM": 7, "NYISO": 14, "ISONE": 7, "SPP": 
 REGIONS = {
     "CAISO": {"name": "California (CAISO)", "tz": "US/Pacific", "city": ("Los Angeles", 34.05, -118.24), "city2": ("Sacramento", 38.58, -121.49), "solar": (35.05, -117.6),
               "locs": ["TH_NP15_GEN-APND", "TH_SP15_GEN-APND", "TH_ZP26_GEN-APND", "DLAP_PGAE-APND", "DLAP_SCE-APND", "DLAP_SDGE-APND"], "ba": "CISO"},
-    "MISO": {"name": "Midwest & South (MISO)", "tz": "US/Eastern", "city": ("Chicago", 41.88, -87.63), "city2": ("New Orleans", 29.95, -90.07), "solar": (40.4, -87.0), "types": ["Hub"], "ba": "MISO"},
+    "MISO": {"name": "Midwest & South (MISO)", "tz": "US/Eastern", "city": ("Chicago", 41.88, -87.63), "city2": ("New Orleans", 29.95, -90.07), "solar": (40.4, -87.0), "types": ["Hub"], "suffix": [".HUB"], "ba": "MISO"},
     "PJM": {"name": "Mid-Atlantic & Ohio Valley (PJM)", "tz": "US/Eastern", "city": ("Philadelphia", 39.95, -75.17), "city2": ("Columbus", 39.96, -83.0), "solar": (37.6, -77.9), "ba": "PJM"},
     "NYISO": {"name": "New York (NYISO)", "tz": "US/Eastern", "city": ("New York", 40.71, -74.01), "city2": ("Albany", 42.65, -73.75), "solar": (42.9, -74.6), "types": ["Zone"],
               "exclude": ["H Q", "NPX", "O H", "PJM"], "ba": "NYIS"},
@@ -61,7 +61,20 @@ def _filter(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
         df = df[~df["Location"].astype(str).str.startswith(x)]
     if "locs" in cfg:
         df = df[df["Location"].astype(str).isin(cfg["locs"])]
+    if "suffix" in cfg:  # MISO hourly files carry no location-type column
+        df = df[df["Location"].astype(str).str.endswith(tuple(cfg["suffix"]))]
     return df
+
+
+def _get(url, params, timeout, tries=4):
+    """GET with retries: Open-Meteo sometimes times out on long archive requests."""
+    for k in range(tries):
+        try:
+            r = requests.get(url, params=params, timeout=timeout); r.raise_for_status(); return r
+        except requests.RequestException:
+            if k == tries - 1:
+                raise
+            time.sleep(15 * (k + 1))
 
 
 def fetchers(mkt: str):
@@ -100,9 +113,12 @@ def fetchers(mkt: str):
 def update_prices(mkt: str, out: Path, kind: str, fn, t0: float, log: dict):
     path = out / f"{kind}.csv.gz"
     have = pd.read_csv(path, parse_dates=["t_utc"]) if path.exists() else pd.DataFrame(columns=["t_utc", "loc", "lmp"])
+    cfg = REGIONS[mkt]
     if len(have):
         have["t_utc"] = pd.to_datetime(have["t_utc"], utc=True)
-    cfg = REGIONS[mkt]; step = timedelta(days=CHUNK_DAYS[mkt]); got = []; errors = []
+        if "suffix" in cfg:
+            have = have[have["loc"].astype(str).str.endswith(tuple(cfg["suffix"]))]
+    step = timedelta(days=CHUNK_DAYS[mkt]); got = []; errors = []
     end = (NOW + timedelta(days=2 if kind == "da" else 1)).normalize()
     recent_from = max(START, (have.t_utc.max() - timedelta(days=3)).normalize()) if len(have) else (NOW - timedelta(days=30)).normalize()
     spans = []
@@ -143,21 +159,21 @@ def weather(region: dict, out: Path, log: dict):
     endd = (NOW - timedelta(days=1)).date().isoformat()
     for key in ["city", "city2"]:
         name, la, lo = region[key]
-        r = requests.get("https://previous-runs-api.open-meteo.com/v1/forecast", params={
+        r = _get("https://previous-runs-api.open-meteo.com/v1/forecast", {
             "latitude": la, "longitude": lo, "hourly": "temperature_2m,temperature_2m_previous_day1",
-            "start_date": START.date().isoformat(), "end_date": endd, "timezone": "UTC"}, timeout=180)
-        r.raise_for_status(); h = r.json()["hourly"]
+            "start_date": START.date().isoformat(), "end_date": endd, "timezone": "UTC"}, 180)
+        h = r.json()["hourly"]
         d = pd.DataFrame({"start": pd.to_datetime(h["time"], utc=True), "temp_c": h["temperature_2m"], "temp_fc_d1_c": h["temperature_2m_previous_day1"]}); d["city"] = name; rows.append(d)
-        r = requests.get("https://api.open-meteo.com/v1/forecast", params={"latitude": la, "longitude": lo, "hourly": "temperature_2m", "forecast_days": 8, "timezone": "UTC"}, timeout=60)
-        r.raise_for_status(); h = r.json()["hourly"]
+        r = _get("https://api.open-meteo.com/v1/forecast", {"latitude": la, "longitude": lo, "hourly": "temperature_2m", "forecast_days": 8, "timezone": "UTC"}, 60)
+        h = r.json()["hourly"]
         f = pd.DataFrame({"start": pd.to_datetime(h["time"], utc=True), "temp_fc_c": h["temperature_2m"]}); f["city"] = name
         f.to_csv(out / f"weather_next7d_{key}.csv.gz", index=False)
     pd.concat(rows).to_csv(out / "weather_hourly.csv.gz", index=False)
     la, lo = region["solar"]
-    r = requests.get("https://archive-api.open-meteo.com/v1/archive", params={
+    r = _get("https://archive-api.open-meteo.com/v1/archive", {
         "latitude": la, "longitude": lo, "hourly": "shortwave_radiation,direct_normal_irradiance,diffuse_radiation,temperature_2m,wind_speed_10m",
-        "start_date": START.date().isoformat(), "end_date": (NOW - timedelta(days=6)).date().isoformat(), "timezone": "UTC"}, timeout=240)
-    r.raise_for_status(); pd.DataFrame(r.json()["hourly"]).rename(columns={"time": "start"}).to_csv(out / "solar_site_weather.csv.gz", index=False)
+        "start_date": START.date().isoformat(), "end_date": (NOW - timedelta(days=6)).date().isoformat(), "timezone": "UTC"}, 240)
+    pd.DataFrame(r.json()["hourly"]).rename(columns={"time": "start"}).to_csv(out / "solar_site_weather.csv.gz", index=False)
     log["weather"] = {"ok": True, "cities": [region["city"][0], region["city2"][0]], "solar_site": region["solar"], "issued_utc": NOW.isoformat(timespec="minutes"),
                       "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"}
 

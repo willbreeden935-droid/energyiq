@@ -1,0 +1,75 @@
+{
+ "id": "CAISO",
+ "name": "California (CAISO)",
+ "tz": {
+  "std": -8,
+  "dst": true,
+  "names": [
+   "PST",
+   "PDT"
+  ]
+ },
+ "has_prices": true,
+ "locs": {
+  "DLAP_PGAE-APND": "PG&E area",
+  "DLAP_SCE-APND": "SCE area",
+  "DLAP_SDGE-APND": "SDG&E area",
+  "TH_NP15_GEN-APND": "NP15 hub (north)",
+  "TH_SP15_GEN-APND": "SP15 hub (south)",
+  "TH_ZP26_GEN-APND": "ZP26 hub (central)"
+ },
+ "files": {
+  "DLAP_PGAE-APND": "p_DLAP_PGAE-APND.json",
+  "DLAP_SCE-APND": "p_DLAP_SCE-APND.json",
+  "DLAP_SDGE-APND": "p_DLAP_SDGE-APND.json",
+  "TH_NP15_GEN-APND": "p_TH_NP15_GEN-APND.json",
+  "TH_SP15_GEN-APND": "p_TH_SP15_GEN-APND.json",
+  "TH_ZP26_GEN-APND": "p_TH_ZP26_GEN-APND.json"
+ },
+ "hubs": [
+  "TH_NP15_GEN-APND",
+  "TH_SP15_GEN-APND",
+  "TH_ZP26_GEN-APND"
+ ],
+ "zones": [
+  "DLAP_PGAE-APND",
+  "DLAP_SCE-APND",
+  "DLAP_SDGE-APND"
+ ],
+ "ref": "TH_SP15_GEN-APND",
+ "city1": "Los Angeles",
+ "city2": "Sacramento",
+ "solar_site": [
+  35.05,
+  -117.6
+ ],
+ "bas": {
+  "CISO": "CAISO"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25880,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "da": {
+   "rows": 155232,
+   "first": "2024-01-01 08:00:00+00:00",
+   "last": "2026-12-14 07:00:00+00:00",
+   "new_chunks": 78,
+   "errors": []
+  },
+  "rt": {
+   "rows": 155154,
+   "first": "2024-01-01 08:00:00+00:00",
+   "last": "2026-12-13 18:00:00+00:00",
+   "new_chunks": 78,
+   "errors": []
+  },
+  "weather": {
+   "ok": false,
+   "error": "HTTPSConnectionPool(host='archive-api.open-meteo.com', port=443): Read timed out. (read timeout=240)"
+  },
+  "seconds": 2539
+ },
+ "last_price_utc": "2026-12-14T07:00Z",
+ "built_utc": "2026-12-13T18:53+00:00"
+}

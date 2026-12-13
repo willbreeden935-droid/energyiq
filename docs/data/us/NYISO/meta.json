@@ -1,0 +1,110 @@
+{
+ "id": "NYISO",
+ "name": "New York (NYISO)",
+ "tz": {
+  "std": -5,
+  "dst": true,
+  "names": [
+   "EST",
+   "EDT"
+  ]
+ },
+ "has_prices": true,
+ "locs": {
+  "CAPITL": "Capital (Albany)",
+  "CENTRL": "Central",
+  "DUNWOD": "Dunwoodie",
+  "GENESE": "Genesee (Rochester)",
+  "HUD VL": "Hudson Valley",
+  "LONGIL": "Long Island",
+  "MHK VL": "Mohawk Valley",
+  "MILLWD": "Millwood",
+  "N.Y.C.": "New York City",
+  "NORTH": "North",
+  "WEST": "West (Buffalo)"
+ },
+ "files": {
+  "CAPITL": "p_CAPITL.json",
+  "CENTRL": "p_CENTRL.json",
+  "DUNWOD": "p_DUNWOD.json",
+  "GENESE": "p_GENESE.json",
+  "HUD VL": "p_HUD_VL.json",
+  "LONGIL": "p_LONGIL.json",
+  "MHK VL": "p_MHK_VL.json",
+  "MILLWD": "p_MILLWD.json",
+  "N.Y.C.": "p_N.Y.C..json",
+  "NORTH": "p_NORTH.json",
+  "WEST": "p_WEST.json"
+ },
+ "hubs": [
+  "CAPITL",
+  "CENTRL",
+  "DUNWOD",
+  "GENESE",
+  "HUD VL",
+  "LONGIL",
+  "MHK VL",
+  "MILLWD",
+  "N.Y.C.",
+  "NORTH",
+  "WEST"
+ ],
+ "zones": [
+  "CAPITL",
+  "CENTRL",
+  "DUNWOD",
+  "GENESE",
+  "HUD VL",
+  "LONGIL",
+  "MHK VL",
+  "MILLWD",
+  "N.Y.C.",
+  "NORTH",
+  "WEST"
+ ],
+ "ref": "N.Y.C.",
+ "city1": "New York",
+ "city2": "Albany",
+ "solar_site": [
+  42.9,
+  -74.6
+ ],
+ "bas": {
+  "NYIS": "NYISO"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25901,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "da": {
+   "rows": 284856,
+   "first": "2024-01-01 05:00:00+00:00",
+   "last": "2026-12-15 04:00:00+00:00",
+   "new_chunks": 78,
+   "errors": []
+  },
+  "rt": {
+   "rows": 284482,
+   "first": "2024-01-01 05:00:00+00:00",
+   "last": "2026-12-13 18:00:00+00:00",
+   "new_chunks": 78,
+   "errors": []
+  },
+  "weather": {
+   "ok": true,
+   "cities": [
+    "New York",
+    "Albany"
+   ],
+   "solar_site": [
+    42.9,
+    -74.6
+   ],
+   "issued_utc": "2026-12-13T17:57+00:00",
+   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+  },
+  "seconds": 2122
+ },
+ "last_price_utc": "2026-12-15T04:00Z",
+ "built_utc": "2026-12-13T18:53+00:00"
+}

@@ -1,0 +1,98 @@
+{
+ "id": "MISO",
+ "name": "Midwest & South (MISO)",
+ "tz": {
+  "std": -5,
+  "dst": true,
+  "names": [
+   "EST",
+   "EDT"
+  ]
+ },
+ "has_prices": true,
+ "locs": {
+  "ARKANSAS.HUB": "Arkansas hub",
+  "ILLINOIS.HUB": "Illinois hub",
+  "INDIANA.HUB": "Indiana hub",
+  "LOUISIANA.HUB": "Louisiana hub",
+  "MICHIGAN.HUB": "Michigan hub",
+  "MINN.HUB": "Minnesota hub",
+  "MS.HUB": "Ms hub",
+  "TEXAS.HUB": "Texas hub"
+ },
+ "files": {
+  "ARKANSAS.HUB": "p_ARKANSAS.HUB.json",
+  "ILLINOIS.HUB": "p_ILLINOIS.HUB.json",
+  "INDIANA.HUB": "p_INDIANA.HUB.json",
+  "LOUISIANA.HUB": "p_LOUISIANA.HUB.json",
+  "MICHIGAN.HUB": "p_MICHIGAN.HUB.json",
+  "MINN.HUB": "p_MINN.HUB.json",
+  "MS.HUB": "p_MS.HUB.json",
+  "TEXAS.HUB": "p_TEXAS.HUB.json"
+ },
+ "hubs": [
+  "ARKANSAS.HUB",
+  "ILLINOIS.HUB",
+  "INDIANA.HUB",
+  "LOUISIANA.HUB",
+  "MICHIGAN.HUB",
+  "MINN.HUB",
+  "MS.HUB",
+  "TEXAS.HUB"
+ ],
+ "zones": [
+  "ARKANSAS.HUB",
+  "ILLINOIS.HUB",
+  "INDIANA.HUB",
+  "LOUISIANA.HUB",
+  "MICHIGAN.HUB",
+  "MINN.HUB",
+  "MS.HUB",
+  "TEXAS.HUB"
+ ],
+ "ref": "ILLINOIS.HUB",
+ "city1": "Chicago",
+ "city2": "New Orleans",
+ "solar_site": [
+  40.4,
+  -87.0
+ ],
+ "bas": {
+  "MISO": "MISO"
+ },
+ "t0": "2024-01-01T00:00Z",
+ "n": 25877,
+ "retrieved_utc": "2026-12-13T17:57+00:00",
+ "manifest": {
+  "da": {
+   "rows": 10579032,
+   "first": "2024-01-01 05:00:00+00:00",
+   "last": "2026-12-14 04:00:00+00:00",
+   "new_chunks": 155,
+   "errors": []
+  },
+  "rt": {
+   "rows": 10558341,
+   "first": "2024-01-01 05:00:00+00:00",
+   "last": "2026-12-13 04:00:00+00:00",
+   "new_chunks": 155,
+   "errors": []
+  },
+  "weather": {
+   "ok": true,
+   "cities": [
+    "Chicago",
+    "New Orleans"
+   ],
+   "solar_site": [
+    40.4,
+    -87.0
+   ],
+   "issued_utc": "2026-12-13T17:57+00:00",
+   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
+  },
+  "seconds": 1531
+ },
+ "last_price_utc": "2026-12-14T04:00Z",
+ "built_utc": "2026-12-13T18:53+00:00"
+}

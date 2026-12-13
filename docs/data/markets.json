@@ -1,0 +1,83 @@
+{
+ "built_utc": "2026-12-13T18:53+00:00",
+ "markets": [
+  {
+   "id": "ERCOT",
+   "name": "Texas (ERCOT)",
+   "has_prices": true,
+   "path": "data/ercot/"
+  },
+  {
+   "id": "CAISO",
+   "name": "California (CAISO)",
+   "has_prices": true,
+   "n_locs": 6,
+   "last_price_utc": "2026-12-14T07:00Z",
+   "path": "data/us/CAISO/"
+  },
+  {
+   "id": "MISO",
+   "name": "Midwest & South (MISO)",
+   "has_prices": true,
+   "n_locs": 8,
+   "last_price_utc": "2026-12-14T04:00Z",
+   "path": "data/us/MISO/"
+  },
+  {
+   "id": "PJM",
+   "name": "Mid-Atlantic & Ohio Valley (PJM)",
+   "has_prices": false,
+   "n_locs": 0,
+   "last_price_utc": null,
+   "path": "data/us/PJM/"
+  },
+  {
+   "id": "NYISO",
+   "name": "New York (NYISO)",
+   "has_prices": true,
+   "n_locs": 11,
+   "last_price_utc": "2026-12-15T04:00Z",
+   "path": "data/us/NYISO/"
+  },
+  {
+   "id": "ISONE",
+   "name": "New England (ISO-NE)",
+   "has_prices": true,
+   "n_locs": 9,
+   "last_price_utc": "2026-12-14T04:00Z",
+   "path": "data/us/ISONE/"
+  },
+  {
+   "id": "SPP",
+   "name": "Central Plains (SPP)",
+   "has_prices": true,
+   "n_locs": 2,
+   "last_price_utc": "2026-12-14T05:00Z",
+   "path": "data/us/SPP/"
+  },
+  {
+   "id": "SOUTHEAST",
+   "name": "Southeast (no wholesale market)",
+   "has_prices": false,
+   "n_locs": 0,
+   "last_price_utc": null,
+   "path": "data/us/SOUTHEAST/"
+  },
+  {
+   "id": "NORTHWEST",
+   "name": "Northwest (no wholesale market)",
+   "has_prices": false,
+   "n_locs": 0,
+   "last_price_utc": null,
+   "path": "data/us/NORTHWEST/"
+  },
+  {
+   "id": "SOUTHWEST",
+   "name": "Southwest & Rockies (no wholesale market)",
+   "has_prices": false,
+   "n_locs": 0,
+   "last_price_utc": null,
+   "path": "data/us/SOUTHWEST/"
+  }
+ ]
+}
