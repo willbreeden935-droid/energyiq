@@ -1,15 +1,15 @@
 {
  "market": "SPP",
- "retrieved_utc": "2026-12-13T21:43+00:00",
+ "retrieved_utc": "2026-12-14T21:43+00:00",
  "name": "Central Plains (SPP)",
  "da": {
-  "rows": 34176,
+  "rows": 34224,
   "locations": [
    "SPPNORTH_HUB",
    "SPPSOUTH_HUB"
   ],
   "first": "2025-01-01 06:00:00+00:00",
-  "last": "2026-12-15 05:00:00+00:00",
+  "last": "2026-12-16 05:00:00+00:00",
   "new_chunks": 2,
   "errors": [
    "2024-12-29..2025-01-01: ValueError: No objects to concatenate",
@@ -30,17 +30,18 @@
   "rt: time budget reached, backfill continues next run"
  ],
  "rt": {
-  "rows": 6098,
+  "rows": 8738,
   "locations": [
    "SPPNORTH_HUB",
    "SPPSOUTH_HUB"
   ],
-  "first": "2026-08-03 05:00:00+00:00",
-  "last": "2026-12-08 05:00:00+00:00",
-  "new_chunks": 32,
+  "first": "2026-06-07 05:00:00+00:00",
+  "last": "2026-12-09 05:00:00+00:00",
+  "new_chunks": 20,
   "errors": [
-   "2026-12-08..2026-12-11: ValueError: No objects to concatenate",
-   "2026-12-11..2026-12-14: ValueError: No objects to concatenate"
+   "2026-12-11..2026-12-14: ValueError: No objects to concatenate",
+   "2026-12-14..2026-12-15: ValueError: No objects to concatenate",
+   "2026-07-19..2026-07-22: ValueError: time data \"7/20/2026 5:05\" doesn't match format \"%m/%d/%Y %H:%M:%S\", at position 288. You might want to try:\n    - passing `format` if your strings have a consi"
   ]
  },
  "weather": {
@@ -53,8 +54,8 @@
    35.3,
    -99.5
   ],
-  "issued_utc": "2026-12-13T21:43+00:00",
+  "issued_utc": "2026-12-14T21:43+00:00",
   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
  },
- "seconds": 3067
+ "seconds": 3123
 }
