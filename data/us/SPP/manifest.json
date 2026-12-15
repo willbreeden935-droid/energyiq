@@ -1,15 +1,15 @@
 {
  "market": "SPP",
- "retrieved_utc": "2026-12-14T21:43+00:00",
+ "retrieved_utc": "2026-12-15T21:50+00:00",
  "name": "Central Plains (SPP)",
  "da": {
-  "rows": 34224,
+  "rows": 34272,
   "locations": [
    "SPPNORTH_HUB",
    "SPPSOUTH_HUB"
   ],
   "first": "2025-01-01 06:00:00+00:00",
-  "last": "2026-12-16 05:00:00+00:00",
+  "last": "2026-12-17 05:00:00+00:00",
   "new_chunks": 2,
   "errors": [
    "2024-12-29..2025-01-01: ValueError: No objects to concatenate",
@@ -30,18 +30,20 @@
   "rt: time budget reached, backfill continues next run"
  ],
  "rt": {
-  "rows": 8738,
+  "rows": 12530,
   "locations": [
    "SPPNORTH_HUB",
    "SPPSOUTH_HUB"
   ],
-  "first": "2026-06-07 05:00:00+00:00",
-  "last": "2026-12-09 05:00:00+00:00",
-  "new_chunks": 20,
+  "first": "2026-03-12 05:00:00+00:00",
+  "last": "2026-12-10 05:00:00+00:00",
+  "new_chunks": 28,
   "errors": [
-   "2026-12-11..2026-12-14: ValueError: No objects to concatenate",
-   "2026-12-14..2026-12-15: ValueError: No objects to concatenate",
-   "2026-07-19..2026-07-22: ValueError: time data \"7/20/2026 5:05\" doesn't match format \"%m/%d/%Y %H:%M:%S\", at position 288. You might want to try:\n    - passing `format` if your strings have a consi"
+   "2026-12-12..2026-12-15: ValueError: No objects to concatenate",
+   "2026-12-15..2026-12-16: ValueError: No objects to concatenate",
+   "2026-05-05..2026-05-08: ValueError: unconverted data remains when parsing with format \"%m/%d/%Y %H:%M\": \":00\", at position 288. You might want to try:\n    - passing `format` if your strings have a",
+   "2026-04-29..2026-05-02: ValueError: time data \"5/1/2026 5:05\" doesn't match format \"%m/%d/%Y %H:%M:%S\", at position 576. You might want to try:\n    - passing `format` if your strings have a consis",
+   "2026-03-18..2026-03-21: ValueError: cannot assemble with duplicate keys"
   ]
  },
  "weather": {
@@ -54,8 +56,8 @@
    35.3,
    -99.5
   ],
-  "issued_utc": "2026-12-14T21:43+00:00",
+  "issued_utc": "2026-12-15T21:50+00:00",
   "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
  },
- "seconds": 3123
+ "seconds": 3059
 }
