@@ -37,13 +37,13 @@
   "SWPP": "SPP"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 25950,
- "retrieved_utc": "2026-12-15T21:50+00:00",
+ "n": 25974,
+ "retrieved_utc": "2026-12-16T21:22+00:00",
  "manifest": {
   "da": {
-   "rows": 34272,
+   "rows": 34320,
    "first": "2025-01-01 06:00:00+00:00",
-   "last": "2026-12-17 05:00:00+00:00",
+   "last": "2026-12-18 05:00:00+00:00",
    "new_chunks": 2,
    "errors": [
     "2024-12-29..2025-01-01: ValueError: No objects to concatenate",
@@ -64,16 +64,14 @@
    "rt: time budget reached, backfill continues next run"
   ],
   "rt": {
-   "rows": 12530,
-   "first": "2026-03-12 05:00:00+00:00",
+   "rows": 18576,
+   "first": "2025-11-06 06:00:00+00:00",
    "last": "2026-12-10 05:00:00+00:00",
-   "new_chunks": 28,
+   "new_chunks": 43,
    "errors": [
-    "2026-12-12..2026-12-15: ValueError: No objects to concatenate",
-    "2026-12-15..2026-12-16: ValueError: No objects to concatenate",
-    "2026-05-05..2026-05-08: ValueError: unconverted data remains when parsing with format \"%m/%d/%Y %H:%M\": \":00\", at position 288. You might want to try:\n    - passing `format` if your strings have a",
-    "2026-04-29..2026-05-02: ValueError: time data \"5/1/2026 5:05\" doesn't match format \"%m/%d/%Y %H:%M:%S\", at position 576. You might want to try:\n    - passing `format` if your strings have a consis",
-    "2026-03-18..2026-03-21: ValueError: cannot assemble with duplicate keys"
+    "2026-12-10..2026-12-13: ValueError: No objects to concatenate",
+    "2026-12-13..2026-12-16: ValueError: No objects to concatenate",
+    "2026-12-16..2026-12-17: ValueError: No objects to concatenate"
    ]
   },
   "weather": {
@@ -86,11 +84,11 @@
     35.3,
     -99.5
    ],
-   "issued_utc": "2026-12-15T21:50+00:00",
+   "issued_utc": "2026-12-16T21:22+00:00",
    "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
   },
-  "seconds": 3059
+  "seconds": 3027
  },
- "last_price_utc": "2026-12-17T05:00Z",
- "built_utc": "2026-12-15T22:42+00:00"
+ "last_price_utc": "2026-12-18T05:00Z",
+ "built_utc": "2026-12-16T22:13+00:00"
 }
