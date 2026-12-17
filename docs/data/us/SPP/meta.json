@@ -37,13 +37,13 @@
   "SWPP": "SPP"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 25974,
- "retrieved_utc": "2026-12-16T21:22+00:00",
+ "n": 25998,
+ "retrieved_utc": "2026-12-17T21:18+00:00",
  "manifest": {
   "da": {
-   "rows": 34320,
+   "rows": 34368,
    "first": "2025-01-01 06:00:00+00:00",
-   "last": "2026-12-18 05:00:00+00:00",
+   "last": "2026-12-19 05:00:00+00:00",
    "new_chunks": 2,
    "errors": [
     "2024-12-29..2025-01-01: ValueError: No objects to concatenate",
@@ -64,14 +64,13 @@
    "rt: time budget reached, backfill continues next run"
   ],
   "rt": {
-   "rows": 18576,
-   "first": "2025-11-06 06:00:00+00:00",
-   "last": "2026-12-10 05:00:00+00:00",
-   "new_chunks": 43,
+   "rows": 22370,
+   "first": "2025-08-20 05:00:00+00:00",
+   "last": "2026-12-12 05:00:00+00:00",
+   "new_chunks": 28,
    "errors": [
-    "2026-12-10..2026-12-13: ValueError: No objects to concatenate",
     "2026-12-13..2026-12-16: ValueError: No objects to concatenate",
-    "2026-12-16..2026-12-17: ValueError: No objects to concatenate"
+    "2026-12-16..2026-12-18: ValueError: No objects to concatenate"
    ]
   },
   "weather": {
@@ -84,11 +83,11 @@
     35.3,
     -99.5
    ],
-   "issued_utc": "2026-12-16T21:22+00:00",
+   "issued_utc": "2026-12-17T21:18+00:00",
    "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
   },
-  "seconds": 3027
+  "seconds": 3064
  },
- "last_price_utc": "2026-12-18T05:00Z",
- "built_utc": "2026-12-16T22:13+00:00"
+ "last_price_utc": "2026-12-19T05:00Z",
+ "built_utc": "2026-12-17T22:10+00:00"
 }
