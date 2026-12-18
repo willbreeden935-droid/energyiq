@@ -31,7 +31,7 @@
   "NWMT": "NorthWestern Montana"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 25967,
+ "n": 25991,
  "retrieved_utc": "2026-12-13T17:57+00:00",
  "manifest": {
   "weather": {
@@ -40,5 +40,5 @@
   }
  },
  "last_price_utc": null,
- "built_utc": "2026-12-17T22:10+00:00"
+ "built_utc": "2026-12-18T22:07+00:00"
 }
