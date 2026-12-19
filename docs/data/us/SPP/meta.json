@@ -37,13 +37,13 @@
   "SWPP": "SPP"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 26022,
- "retrieved_utc": "2026-12-18T21:15+00:00",
+ "n": 26046,
+ "retrieved_utc": "2026-12-19T21:10+00:00",
  "manifest": {
   "da": {
-   "rows": 34416,
+   "rows": 34464,
    "first": "2025-01-01 06:00:00+00:00",
-   "last": "2026-12-20 05:00:00+00:00",
+   "last": "2026-12-21 05:00:00+00:00",
    "new_chunks": 2,
    "errors": [
     "2024-12-29..2025-01-01: ValueError: No objects to concatenate",
@@ -64,15 +64,13 @@
    "rt: time budget reached, backfill continues next run"
   ],
   "rt": {
-   "rows": 27458,
-   "first": "2025-05-01 05:00:00+00:00",
-   "last": "2026-12-13 05:00:00+00:00",
-   "new_chunks": 37,
+   "rows": 31824,
+   "first": "2025-01-31 06:00:00+00:00",
+   "last": "2026-12-14 05:00:00+00:00",
+   "new_chunks": 32,
    "errors": [
-    "2026-12-15..2026-12-18: ValueError: No objects to concatenate",
-    "2026-12-18..2026-12-19: ValueError: No objects to concatenate",
-    "2025-07-15..2025-07-18: ValueError: cannot assemble with duplicate keys",
-    "2025-07-12..2025-07-15: ValueError: cannot assemble with duplicate keys"
+    "2026-12-16..2026-12-19: ValueError: No objects to concatenate",
+    "2026-12-19..2026-12-20: ValueError: No objects to concatenate"
    ]
   },
   "weather": {
@@ -85,11 +83,11 @@
     35.3,
     -99.5
    ],
-   "issued_utc": "2026-12-18T21:15+00:00",
+   "issued_utc": "2026-12-19T21:10+00:00",
    "source": "https://open-meteo.com/ (Previous Runs, Forecast, ERA5 archive; CC BY 4.0)"
   },
-  "seconds": 3083
+  "seconds": 3027
  },
- "last_price_utc": "2026-12-20T05:00Z",
- "built_utc": "2026-12-18T22:07+00:00"
+ "last_price_utc": "2026-12-21T05:00Z",
+ "built_utc": "2026-12-19T22:01+00:00"
 }
