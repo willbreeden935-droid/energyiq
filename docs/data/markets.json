@@ -1,5 +1,5 @@
 {
- "built_utc": "2026-12-20T21:44+00:00",
+ "built_utc": "2026-12-21T21:35+00:00",
  "markets": [
   {
    "id": "ERCOT",
@@ -52,7 +52,7 @@
    "name": "Central Plains (SPP)",
    "has_prices": true,
    "n_locs": 2,
-   "last_price_utc": "2026-12-22T05:00Z",
+   "last_price_utc": "2026-12-23T05:00Z",
    "path": "data/us/SPP/"
   },
   {
