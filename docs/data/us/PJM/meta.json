@@ -25,7 +25,7 @@
   "PJM": "PJM"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 26086,
+ "n": 26110,
  "retrieved_utc": "2026-12-13T17:57+00:00",
  "manifest": {
   "blocked": "PJM_API_KEY secret not set (free key from https://dataminer2.pjm.com/)",
@@ -45,5 +45,5 @@
   "seconds": 3
  },
  "last_price_utc": null,
- "built_utc": "2026-12-22T21:32+00:00"
+ "built_utc": "2026-12-23T21:29+00:00"
 }
