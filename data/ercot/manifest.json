@@ -1,10 +1,10 @@
 {
- "retrieved_utc": "2026-12-25T20:53:13+00:00",
+ "retrieved_utc": "2026-12-26T20:49:35+00:00",
  "steps": {
   "da_annual": {
    "ok": true,
    "source": "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-180-ER",
-   "seconds": 17.9,
+   "seconds": 20.0,
    "rows": 234144,
    "years": [
     2024,
@@ -17,7 +17,7 @@
   "rt_annual": {
    "ok": true,
    "source": "https://www.ercot.com/mp/data-products/data-product-details?id=NP6-785-ER",
-   "seconds": 150.2,
+   "seconds": 142.4,
    "rows": 234144,
    "years": [
     2024,
@@ -30,22 +30,22 @@
   "recent_spp": {
    "ok": true,
    "source": "https://www.ercot.com/mp/data-products (MIS NP4-190-CD DAM SPP, NP6-905-CD RTM SPP)",
-   "seconds": 295.9,
+   "seconds": 706.6,
    "da": {
     "rows": 2376,
-    "first": "2026-12-16 06:00:00+00:00",
-    "last": "2026-12-27 05:00:00+00:00"
+    "first": "2026-12-17 06:00:00+00:00",
+    "last": "2026-12-28 05:00:00+00:00"
    },
    "rt": {
-    "rows": 920,
-    "first": "2026-12-18 05:00:00+00:00",
-    "last": "2026-12-25 20:00:00+00:00"
+    "rows": 1656,
+    "first": "2026-12-19 05:00:00+00:00",
+    "last": "2026-12-26 20:00:00+00:00"
    }
   },
   "load_hourly": {
    "ok": true,
    "source": "https://www.ercot.com/gridinfo/load/load_hist",
-   "seconds": 3.3,
+   "seconds": 3.2,
    "rows": 25560,
    "columns": [
     "Interval Start",
@@ -57,16 +57,16 @@
   "load_recent_and_forecast": {
    "ok": true,
    "source": "ERCOT MIS: actual system load; 7-day load forecast by forecast zone",
-   "seconds": 24.7,
-   "load_today_rows": 180,
+   "seconds": 1.3,
+   "load_today_rows": 181,
    "forecast_rows": 192,
-   "forecast_publish": "2026-12-25 14:30:00-06:00"
+   "forecast_publish": "2026-12-26 14:30:00-06:00"
   },
   "fuel_mix_today": {
    "ok": true,
    "source": "https://www.ercot.com/gridmktinfo/dashboards/fuelmix",
    "seconds": 0.2,
-   "rows": 180,
+   "rows": 181,
    "columns": [
     "Time",
     "Coal and Lignite",
@@ -82,23 +82,23 @@
   "weather_forecast_issued_day_before": {
    "ok": true,
    "source": "https://open-meteo.com/en/docs/previous-runs-api",
-   "seconds": 5.4,
-   "rows": 104544,
+   "seconds": 7.6,
+   "rows": 104640,
    "first": "2024-01-01 00:00:00+00:00",
-   "last": "2026-12-24 23:00:00+00:00",
-   "fc_d1_coverage": 0.9830119375573921
+   "last": "2026-12-25 23:00:00+00:00",
+   "fc_d1_coverage": 0.9830275229357798
   },
   "weather_next7d": {
    "ok": true,
    "source": "https://open-meteo.com/en/docs",
-   "seconds": 0.5,
-   "issued_utc": "2026-12-25T20:53+00:00"
+   "seconds": 0.3,
+   "issued_utc": "2026-12-26T20:49+00:00"
   },
   "solar_site_irradiance": {
    "ok": true,
    "source": "https://open-meteo.com/en/docs/historical-weather-api (ERA5)",
    "seconds": 1.7,
-   "rows": 26016,
+   "rows": 26040,
    "site": [
     30.89,
     -102.88
