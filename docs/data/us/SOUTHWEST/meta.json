@@ -33,7 +33,7 @@
   "WACM": "WAPA Rocky Mountain"
  },
  "t0": "2024-01-01T00:00Z",
- "n": 26206,
+ "n": 26230,
  "retrieved_utc": "2026-12-13T17:57+00:00",
  "manifest": {
   "weather": {
@@ -42,5 +42,5 @@
   }
  },
  "last_price_utc": null,
- "built_utc": "2026-12-27T21:27+00:00"
+ "built_utc": "2026-12-28T21:34+00:00"
 }
